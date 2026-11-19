@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a SOW or PWS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F4E79}a:hover{color:#14324F}
+</style>
+<style>[hidden]{display:none !important}</style>
+</head>
+<body>
+<div style="width: 100%; font-family: Inter, Arial, sans-serif; color: #1B2430; background: #F1F5F9; line-height: 1.5">
+
+<header style="border-bottom: 1px solid #DDE4EC; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1B2430">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: #1F4E79; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; letter-spacing: 0.5px">MSS</span>
+<span style="display: flex; flex-direction: column">
+<span style="font-weight: 700; font-size: 16px">Millenium Software Solutions</span>
+<span style="font-size: 12.5px; color: #4A5868">PMO as a Service for federal agencies</span>
+</span>
+</a>
+<a href="index.html" style="font-size: 15px; font-weight: 500; color: #1B2430; text-decoration: none">Back to home</a>
+</nav>
+</header>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 96px 32px; display: flex; flex-direction: column; gap: 32px">
+
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 780px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #1F4E79">Start your PMO engagement</div>
+<h1 style="margin: 0; font-size: 42px; line-height: 1.15; font-weight: 700; letter-spacing: -0.8px">Do you have a SOW or PWS?</h1>
+<p style="margin: 0; font-size: 17px; color: #3A4756">With a SOW, we build your lifecycle, deliverable calendar and templates from it. Without one, we start by assessing your PMO and helping you scope the requirement.</p>
+</div>
+
+<div role="radiogroup" aria-label="Do you have a SOW or PWS?" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<button type="button" role="radio" aria-checked="true" style="font: inherit; text-align: left; cursor: pointer; background: #FFFFFF; border: 2px solid #1F4E79; border-radius: 12px; padding: 22px 24px; display: flex; gap: 14px; align-items: flex-start; color: #1B2430">
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 11px; border: 2px solid #1F4E79; display: flex; align-items: center; justify-content: center; margin-top: 2px"><span style="width: 12px; height: 12px; border-radius: 6px; background: #1F4E79"></span></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 18px; font-weight: 700">Yes, I have a SOW or PWS</span>
+<span style="font-size: 14.5px; color: #3A4756">Draft or awarded. Upload it or paste the text below.</span>
+</span>
+</button>
+<a href="assessment.html" style="text-decoration: none; background: #FFFFFF; border: 1.5px solid #A9B6C4; border-radius: 12px; padding: 22px 24px; display: flex; gap: 14px; align-items: flex-start; color: #1B2430">
+<span aria-hidden="true" style="flex-shrink: 0; width: 22px; height: 22px; border-radius: 11px; border: 2px solid #A9B6C4; margin-top: 2px; box-sizing: border-box"></span>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 18px; font-weight: 700">No SOW yet</span>
+<span style="font-size: 14.5px; color: #3A4756">Request a free PMO maturity assessment instead.</span>
+</span>
+</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<form aria-label="SOW or PWS submission" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-size: 22px; font-weight: 700">Add your SOW or PWS</h2>
+
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" id="tab-upload" aria-pressed="true" style="font: inherit; font-size: 15px; font-weight: 600; padding: 10px 18px; min-height: 44px; border-radius: 8px; cursor: pointer; border: 1.5px solid #1F4E79; background: #1F4E79; color: #FFFFFF">Upload a file</button>
+<button type="button" id="tab-paste" aria-pressed="false" style="font: inherit; font-size: 15px; font-weight: 600; padding: 10px 18px; min-height: 44px; border-radius: 8px; cursor: pointer; border: 1.5px solid #A9B6C4; background: #FFFFFF; color: #1B2430">Paste the text</button>
+</div>
+
+<div id="pane-upload">
+<div style="border: 2px dashed #A9B6C4; border-radius: 12px; padding: 36px 24px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; background: #F8FAFC">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M12 18v-6"></path><path d="m9 15 3-3 3 3"></path></svg>
+<label for="f-file" style="font-size: 16px; font-weight: 600">Drag your SOW here, or choose a file</label>
+<input id="f-file" type="file" accept=".pdf,.doc,.docx" multiple style="font: inherit; font-size: 14.5px">
+<span style="font-size: 13.5px; color: #4A5868">PDF or Word. Include attachments such as the CDRL, QASP or deliverables schedule.</span>
+</div>
+</div>
+
+<div id="pane-paste" hidden>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-text" style="font-size: 14px; font-weight: 600">SOW or PWS text</label>
+<textarea id="f-text" rows="12" placeholder="Paste the scope, tasks and deliverables sections" style="font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid #A9B6C4; border-radius: 8px; resize: vertical"></textarea>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-stage" style="font-size: 14px; font-weight: 600">Where is this requirement?</label>
+<select id="f-stage" style="font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid #A9B6C4; border-radius: 8px; min-height: 44px; background: #FFFFFF">
+<option>Draft requirement</option>
+<option>Released solicitation</option>
+<option>Awarded, not started</option>
+<option>Awarded, underway</option>
+</select>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-agency" style="font-size: 14px; font-weight: 600">Agency or office</label>
+<input id="f-agency" type="text" autocomplete="organization" style="font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid #A9B6C4; border-radius: 8px; min-height: 44px; box-sizing: border-box">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-name" style="font-size: 14px; font-weight: 600">Full name</label>
+<input id="f-name" type="text" autocomplete="name" style="font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid #A9B6C4; border-radius: 8px; min-height: 44px; box-sizing: border-box">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="f-email" style="font-size: 14px; font-weight: 600">Work email</label>
+<input id="f-email" type="email" autocomplete="email" style="font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid #A9B6C4; border-radius: 8px; min-height: 44px; box-sizing: border-box">
+</div>
+</div>
+
+<div style="display: flex; gap: 12px; align-items: flex-start; background: #FFF7E6; border: 1px solid #E8C97A; border-radius: 10px; padding: 16px">
+<input id="f-cui" type="checkbox" style="width: 20px; height: 20px; margin: 2px 0 0 0; flex-shrink: 0">
+<label for="f-cui" style="font-size: 14.5px; color: #1B2430">I confirm this document contains no Controlled Unclassified Information (CUI) or other sensitive data. For CUI-marked documents, <a href="mailto:info@mss2000.ai">contact us</a> to arrange an approved transfer.</label>
+</div>
+
+<a href="results-xyz.html" style="background: #1F4E79; color: #FFFFFF; text-decoration: none; border-radius: 8px; padding: 15px 24px; font-size: 16px; font-weight: 700; align-self: flex-start">Generate my engagement plan</a>
+</form>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700">What you get back</h2>
+<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15px">
+<div style="display: flex; gap: 12px"><span style="flex-shrink: 0; width: 26px; height: 26px; border-radius: 13px; background: #E3ECF5; color: #1F4E79; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: center">1</span><span><strong style="font-weight: 600">SOW analysis brief</strong> — scope, tier, risks and questions for your CO or COR</span></div>
+<div style="display: flex; gap: 12px"><span style="flex-shrink: 0; width: 26px; height: 26px; border-radius: 13px; background: #E3ECF5; color: #1F4E79; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: center">2</span><span><strong style="font-weight: 600">Obligations register</strong> — every deliverable, due date and acceptance criterion</span></div>
+<div style="display: flex; gap: 12px"><span style="flex-shrink: 0; width: 26px; height: 26px; border-radius: 13px; background: #E3ECF5; color: #1F4E79; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: center">3</span><span><strong style="font-weight: 600">Tailored lifecycle plan</strong> — phases, gates and a dated roadmap</span></div>
+<div style="display: flex; gap: 12px"><span style="flex-shrink: 0; width: 26px; height: 26px; border-radius: 13px; background: #E3ECF5; color: #1F4E79; font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: center">4</span><span><strong style="font-weight: 600">Template list and playbook outline</strong> — what each stage produces and how</span></div>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; color: #3A4756">
+<h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #1B2430">How we handle it</h2>
+<div>A named MSS analyst reviews every AI-extracted item against your SOW before anything is sent back.</div>
+<div>Your document is never used to train AI models.</div>
+<div>We reply within [RESPONSE TIME].</div>
+</div>
+</aside>
+
+</div>
+</main>
+
+<footer style="background: #0F2438; color: #C9D8E8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14.5px">
+<span style="color: #FFFFFF; font-weight: 700">Millenium Software Solutions Inc.</span>
+<span>UEI PBHZJYJ1M8P2 · CAGE 36LY5 · SBA-certified WOSB · Ashburn, Virginia</span>
+</div>
+</footer>
+
+</div>
+<script>
+const on='font: inherit; font-size: 15px; font-weight: 600; padding: 10px 18px; min-height: 44px; border-radius: 8px; cursor: pointer; border: 1.5px solid #1F4E79; background: #1F4E79; color: #FFFFFF';
+const off='font: inherit; font-size: 15px; font-weight: 600; padding: 10px 18px; min-height: 44px; border-radius: 8px; cursor: pointer; border: 1.5px solid #A9B6C4; background: #FFFFFF; color: #1B2430';
+function mode(m){const u=m==='upload';document.getElementById('pane-upload').hidden=!u;document.getElementById('pane-paste').hidden=u;
+const a=document.getElementById('tab-upload'),p=document.getElementById('tab-paste');a.style.cssText=u?on:off;p.style.cssText=u?off:on;a.setAttribute('aria-pressed',u);p.setAttribute('aria-pressed',!u);}
+document.getElementById('tab-upload').onclick=()=>mode('upload');document.getElementById('tab-paste').onclick=()=>mode('paste');
+</script>
+</body>
+</html>
