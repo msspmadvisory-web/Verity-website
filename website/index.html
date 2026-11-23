@@ -10,566 +10,397 @@
 body{margin:0;background:#FFFFFF}
 a{color:#1F4E79}a:hover{color:#14324F}
 </style>
-<style>[hidden]{display:none !important}</style>
+<style>button:focus-visible,a:focus-visible{outline:3px solid #F6C760;outline-offset:2px}@media (max-width:640px){h1{font-size:34px!important}h2{font-size:27px!important}}</style>
 </head>
 <body>
+<template id="tpl">
 <div style="width: 100%; font-family: Inter, Arial, sans-serif; color: #1B2430; background: #FFFFFF; line-height: 1.5">
 
 <header style="border-bottom: 1px solid #DDE4EC; background: #FFFFFF">
-<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1B2430">
-<span style="width: 40px; height: 40px; border-radius: 8px; background: #1F4E79; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; letter-spacing: 0.5px">MSS</span>
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1B2430">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: {{navy}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; letter-spacing: 0.5px">MSS</span>
 <span style="display: flex; flex-direction: column">
 <span style="font-weight: 700; font-size: 16px">Millenium Software Solutions</span>
-<span style="font-size: 12.5px; color: #4A5868">PMO as a Service for federal agencies</span>
+<span style="font-size: 12.5px; color: #4A5868">PMO as a Service for federal programs</span>
 </span>
 </a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
-<a href="#how" style="color: #1B2430; text-decoration: none">How it works</a>
-<a href="#services" style="color: #1B2430; text-decoration: none">Services</a>
-<a href="#ai" style="color: #1B2430; text-decoration: none">AI and security</a>
-<a href="how-ai-agents-work.html" style="color: #1B2430; text-decoration: none">How our AI agents work</a>
-<a href="#financial" style="color: #1B2430; text-decoration: none">Financial modernization</a>
-<a href="#about" style="color: #1B2430; text-decoration: none">About</a>
-<a href="submit-sow.html" style="color: #1F4E79; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1.5px solid #1F4E79">Submit a SOW</a>
-<a href="assessment.html" style="background: #1F4E79; color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Request free assessment</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px">
+<a href="how-it-works.html" style="color: #1B2430; text-decoration: none; font-weight: 500">How it works</a>
+<a href="tracks.html" style="color: #1B2430; text-decoration: none; font-weight: 500">Modernizations</a>
+<a href="sample.html" style="color: #1B2430; text-decoration: none; font-weight: 500">Sample</a>
+<a href="security.html" style="color: #1B2430; text-decoration: none; font-weight: 500">AI and Security</a>
+<a href="about.html" style="color: #1B2430; text-decoration: none; font-weight: 500">About</a>
+<a href="assessment.html" style="color: {{navy}}; text-decoration: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1.5px solid {{navy}}">Free assessment</a>
+<a href="submit-sow.html" style="background: {{navy}}; color: #FFFFFF; text-decoration: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Submit a SOW</a>
 </div>
 </nav>
 </header>
 
-<section id="top" style="background: #F1F5F9">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 80px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #1F4E79">Federal civilian PMO as a Service · SBA-certified WOSB</div>
-<h1 style="margin: 0; font-size: 52px; line-height: 1.1; font-weight: 700; letter-spacing: -1px">From your SOW to a running PMO, with AI that stays inside your boundary.</h1>
-<p style="margin: 0; font-size: 19px; color: #3A4756; max-width: 620px">We run agency-side program management for federal IT and financial systems modernization. AI drafts, calculates and cross-checks. Named analysts verify. Federal officials decide.</p>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px">
-<div style="font-size: 15px; font-weight: 600; color: #1B2430">How would you like to start?</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
-<a href="submit-sow.html" style="background: #1F4E79; color: #FFFFFF; text-decoration: none; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px">
-<span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M12 18v-6"></path><path d="m9 15 3-3 3 3"></path></svg>I have a SOW or PWS</span>
-<span style="font-size: 14.5px; color: #E3ECF5">Upload or paste it. We return a tailored PMO lifecycle and deliverable plan.</span>
-</a>
-<a href="assessment.html" style="background: #FFFFFF; color: #1B2430; text-decoration: none; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px; border: 1.5px solid #1F4E79">
-<span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: #1F4E79"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 2"></path></svg>No SOW yet</span>
-<span style="font-size: 14.5px; color: #3A4756">Start with a free PMO maturity assessment to scope what you need.</span>
-</a>
-</div>
-<a href="#how" style="font-size: 15px; font-weight: 600">See how it works</a>
-</div>
-</div>
-<div style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #4A5868">Your SOW or PWS becomes</div>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 15.5px">
-<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="font-weight: 600">Contract obligations register</strong> — every deliverable, due date and acceptance criterion</span></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="font-weight: 600">Traceability matrix</strong> — each SOW paragraph tied to a task, deliverable and owner</span></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="font-weight: 600">Tailored lifecycle plan</strong> — only the phases and gates your contract buys</span></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="font-weight: 600">Deliverable templates</strong> — pre-filled, with guidance for every section</span></div>
-<div style="display: flex; gap: 12px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="font-weight: 600">Implementation playbook</strong> — week-by-week steps, RACI and review checks</span></div>
-</div>
-<div style="font-size: 13.5px; color: #4A5868; border-top: 1px solid #DDE4EC; padding-top: 14px">Reviewed with your COR and Federal PMO Director at kickoff.</div>
-</div>
-</div>
-</section>
-
-<section aria-label="Founding principal's federal experience" style="border-bottom: 1px solid #DDE4EC">
-<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: center; font-size: 15px; color: #3A4756">
-<span style="font-size: 12.5px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #4A5868">Founding principal's federal experience</span>
-<span style="font-weight: 600">Dept. of Labor</span>
-<span style="font-weight: 600">Dept. of Education</span>
-<span style="font-weight: 600">SSA</span>
-<span style="font-weight: 600">PBGC</span>
-<span style="font-weight: 600">Dept. of Energy</span>
-<span style="font-weight: 600">USMC</span>
-<span style="font-weight: 600">FAA</span>
-</div>
-</section>
-
-<section id="how">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #1F4E79">How it works</div>
-<h2 style="margin: 0; font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Your contract sets the lifecycle, not a one-size playbook.</h2>
-<p style="margin: 0; font-size: 17px; color: #3A4756">In the first week after award we read your SOW or PWS and build the engagement around it, so every deliverable is traceable to what you bought.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="width: 40px; height: 40px; border-radius: 20px; background: #E3ECF5; color: #1F4E79; font-weight: 700; display: flex; align-items: center; justify-content: center">1</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">Share the SOW or PWS</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">We extract every task, deliverable, due date, performance standard and acceptance criterion, each tied to its paragraph.</p>
-</div>
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="width: 40px; height: 40px; border-radius: 20px; background: #E3ECF5; color: #1F4E79; font-weight: 700; display: flex; align-items: center; justify-content: center">2</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">We tailor the lifecycle</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">Phases, gates, templates and staffing are switched on to match the contract. Scope gaps and inherently governmental language are flagged.</p>
-</div>
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="width: 40px; height: 40px; border-radius: 20px; background: #E3ECF5; color: #1F4E79; font-weight: 700; display: flex; align-items: center; justify-content: center">3</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">Agree it at kickoff</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">Your COR and Federal PMO Director review the plan, definitions and acceptance criteria before work begins.</p>
-</div>
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="width: 40px; height: 40px; border-radius: 20px; background: #E3ECF5; color: #1F4E79; font-weight: 700; display: flex; align-items: center; justify-content: center">4</div>
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">Operate and prove value</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">Monthly reviews, risk and compliance oversight, with benefits and AI accuracy reported every quarter.</p>
-</div>
-</div>
-</div>
-</section>
-
 <section style="background: #F1F5F9">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #1F4E79">The service lifecycle</div>
-<h2 style="margin: 0; font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Five phases. Every gate belongs to a federal official.</h2>
-<p style="margin: 0; font-size: 17px; color: #3A4756">We prepare the decision package. Your sponsor, CIO, Authorizing Official, boards and Contracting Officer decide.</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid #1F4E79">
-<div style="font-size: 13px; font-weight: 600; color: #4A5868">Phase 1 · 4–6 weeks</div>
-<h3 style="margin: 0; font-size: 18px; font-weight: 600">Assess and diagnose</h3>
-<p style="margin: 0; font-size: 14.5px; color: #3A4756">Maturity scorecard, gap analysis, KPI baseline and roadmap.</p>
-<div style="margin-top: auto; font-size: 13.5px; font-weight: 600; color: #1F4E79">Gate G1 · Agency sponsor</div>
-</div>
-<div style="background: #FFFFFF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid #1F4E79">
-<div style="font-size: 13px; font-weight: 600; color: #4A5868">Phase 2 · 3–4 weeks</div>
-<h3 style="margin: 0; font-size: 18px; font-weight: 600">Charter and design</h3>
-<p style="margin: 0; font-size: 14.5px; color: #3A4756">PMO charter, IRB / TRB / CCB governance, KPIs and management plan.</p>
-<div style="margin-top: auto; font-size: 13.5px; font-weight: 600; color: #1F4E79">Gate G2 · Agency CIO</div>
-</div>
-<div style="background: #FFFFFF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid #1F4E79">
-<div style="font-size: 13px; font-weight: 600; color: #4A5868">Phase 3 · 6–12 weeks</div>
-<h3 style="margin: 0; font-size: 18px; font-weight: 600">Stand up and deploy</h3>
-<p style="margin: 0; font-size: 14.5px; color: #3A4756">PMO toolkit and AI assistant deployed in your environment, with ATO support.</p>
-<div style="margin-top: auto; font-size: 13.5px; font-weight: 600; color: #1F4E79">Gate G3 · Authorizing Official</div>
-</div>
-<div style="background: #FFFFFF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid #1F4E79">
-<div style="font-size: 13px; font-weight: 600; color: #4A5868">Phase 4 · Monthly</div>
-<h3 style="margin: 0; font-size: 18px; font-weight: 600">Operate and control</h3>
-<p style="margin: 0; font-size: 14.5px; color: #3A4756">PMRs, EVM, risk register, FITARA evidence and TechStat preparation.</p>
-<div style="margin-top: auto; font-size: 13.5px; font-weight: 600; color: #1F4E79">Gate G4 · IRB, CCB, TechStat chair</div>
-</div>
-<div style="background: #FFFFFF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 10px; border-top: 4px solid #1F4E79">
-<div style="font-size: 13px; font-weight: 600; color: #4A5868">Phase 5 · Quarterly</div>
-<h3 style="margin: 0; font-size: 18px; font-weight: 600">Improve and transition</h3>
-<p style="margin: 0; font-size: 14.5px; color: #3A4756">Benefits report, lessons learned, updated playbooks, renewal or transition.</p>
-<div style="margin-top: auto; font-size: 13.5px; font-weight: 600; color: #1F4E79">Gate G5 · CO and sponsor</div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="services">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #1F4E79">Services</div>
-<h2 style="margin: 0; font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Six PMO services, delivered as one managed function.</h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">Governance and CPIC support</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">Select, Control and Evaluate packages, OMB portfolio reporting drafts and stage-gate readiness reviews.</p>
-<div style="font-size: 13.5px; color: #1F4E79; font-weight: 500">AI builds draft packages from program artifacts</div>
-</div>
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">Portfolio and program oversight</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">Strategic-alignment maps, dependency views and resource views across your IT portfolio.</p>
-<div style="font-size: 13.5px; color: #1F4E79; font-weight: 500">AI cross-references the strategic plan to projects</div>
-</div>
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">PMO Center of Excellence</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">Charter, SOPs, playbooks and coaching to FAC-P/PM and GS-2210 competency standards.</p>
-<div style="font-size: 13.5px; color: #1F4E79; font-weight: 500">AI fills templates for each agency</div>
-</div>
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">Performance and risk</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">CPI/SPI and EVM analysis, enterprise risk register, PMR and TechStat preparation.</p>
-<div style="font-size: 13.5px; color: #1F4E79; font-weight: 500">AI calculates metrics and flags variances</div>
-</div>
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">Acquisition and vendor oversight</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">SOW/PWS technical review, SLA tracking and deliverable verification for the COR.</p>
-<div style="font-size: 13.5px; color: #1F4E79; font-weight: 500">AI checks deliverables against acceptance criteria</div>
-</div>
-<div style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<h3 style="margin: 0; font-size: 19px; font-weight: 600">FITARA compliance audit</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">Quarterly checklist and evidence binder for CIO attestation.</p>
-<div style="font-size: 13.5px; color: #1F4E79; font-weight: 500">AI pre-checks evidence and marks gaps</div>
-</div>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 16px">
-<div style="background: #F1F5F9; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #4A5868">Start here</div>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">PMO Assessment</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">4–6 weeks, fixed price. Maturity scorecard, gap analysis, KPI baseline and roadmap.</p>
-</div>
-<div style="background: #F1F5F9; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #4A5868">Build</div>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">PMO Stand-up</h3>
-<p style="margin: 0; font-size: 15px; color: #3A4756">Charter, governance boards, templates, KPIs and AI deployed in your environment.</p>
-</div>
-<div style="background: #1F4E79; color: #FFFFFF; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #C9D8E8">Run</div>
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Managed PMO Operations</h3>
-<p style="margin: 0; font-size: 15px; color: #E3ECF5">Ongoing monthly reporting, PMRs, FITARA audits and quarterly value reviews.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="ai" style="background: #14324F; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #C9D8E8">AI with humans in the loop</div>
-<h2 style="margin: 0; font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">AI for speed and accuracy. People for judgment.</h2>
-<p style="margin: 0; font-size: 17px; color: #E3ECF5">Every AI-assisted deliverable passes the same five-step loop, and every step is recorded.</p>
-<a href="how-ai-agents-work.html" style="font-size: 15.5px; font-weight: 600; color: #FFFFFF">See how our AI agents work, step by step →</a>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
-<div style="border: 1px solid #3D5F80; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 28px; font-weight: 700; color: #C9D8E8">1</div>
-<h3 style="margin: 0; font-size: 17px; font-weight: 600">Ingest</h3>
-<p style="margin: 0; font-size: 14.5px; color: #E3ECF5">Only agency-approved sources, inside your boundary.</p>
-</div>
-<div style="border: 1px solid #3D5F80; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 28px; font-weight: 700; color: #C9D8E8">2</div>
-<h3 style="margin: 0; font-size: 17px; font-weight: 600">AI draft</h3>
-<p style="margin: 0; font-size: 14.5px; color: #E3ECF5">Every figure cites its source. Low-confidence items are flagged for review.</p>
-</div>
-<div style="border: 1px solid #3D5F80; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 28px; font-weight: 700; color: #C9D8E8">3</div>
-<h3 style="margin: 0; font-size: 17px; font-weight: 600">Analyst verifies</h3>
-<p style="margin: 0; font-size: 14.5px; color: #E3ECF5">A named analyst checks, corrects and signs off.</p>
-</div>
-<div style="border: 1px solid #3D5F80; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 28px; font-weight: 700; color: #C9D8E8">4</div>
-<h3 style="margin: 0; font-size: 17px; font-weight: 600">Federal decision</h3>
-<p style="margin: 0; font-size: 14.5px; color: #E3ECF5">The government owner accepts or decides.</p>
-</div>
-<div style="border: 1px solid #3D5F80; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 28px; font-weight: 700; color: #C9D8E8">5</div>
-<h3 style="margin: 0; font-size: 17px; font-weight: 600">Log and learn</h3>
-<p style="margin: 0; font-size: 14.5px; color: #E3ECF5">The audit trail keeps the draft, the edits and the decision.</p>
-</div>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 1 1 440px; min-width: 0; background: #1F4E79; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">Your data stays in your environment</h3>
-<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; color: #E3ECF5">
-<div>The AI assistant runs on-premises or in your agency cloud tenancy.</div>
-<div>Nonpublic government data is never used to train models.</div>
-<div>We support your ISSO with SSP and privacy impact inputs, Section 508 and continuous monitoring evidence.</div>
-<div>Aligned to OMB A-130 and OMB guidance on AI use and AI acquisition.</div>
-</div>
-</div>
-<div style="flex: 1 1 440px; min-width: 0; border: 1px solid #3D5F80; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-size: 22px; font-weight: 700">What we never do</h3>
-<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; color: #E3ECF5">
-<div>Approve or obligate funds, or vote on governance boards</div>
-<div>Assign CIO risk ratings or decide TechStat outcomes</div>
-<div>Award, modify or interpret contracts, or accept deliverables for the government</div>
-<div>Let AI make any final decision</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<section id="financial">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #1F4E79">Federal financial systems modernization</div>
-<h2 style="margin: 0; font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">The agency's own PMO for core financial system moves.</h2>
-<p style="margin: 0; font-size: 17px; color: #3A4756">For moves to Oracle Federal Financials, CGI Momentum or Oracle EPM Cloud, we nest the GSA M3 Playbook phases inside our lifecycle, so the PMO governs the migration program itself. We work agency-side, independent of the integrator and software vendor.</p>
-<a href="#fusion" style="font-size: 15px; font-weight: 600">See how an Oracle Fusion Federal modernization runs</a>
-</div>
-<div style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<div style="background: #F1F5F9; border-radius: 10px; padding: 18px; font-size: 15px; font-weight: 600">Oracle Federal Financials</div>
-<div style="background: #F1F5F9; border-radius: 10px; padding: 18px; font-size: 15px; font-weight: 600">CGI Momentum</div>
-<div style="background: #F1F5F9; border-radius: 10px; padding: 18px; font-size: 15px; font-weight: 600">Oracle EPM Cloud</div>
-<div style="background: #F1F5F9; border-radius: 10px; padding: 18px; font-size: 15px; font-weight: 600">GSA M3 aligned</div>
-<div style="background: #F1F5F9; border-radius: 10px; padding: 18px; font-size: 15px; font-weight: 600">Data conversion readiness</div>
-<div style="background: #F1F5F9; border-radius: 10px; padding: 18px; font-size: 15px; font-weight: 600">USSGL, GTAS, G-Invoicing</div>
-</div>
-</div>
-</section>
-
-<section id="fusion" style="background: #F1F5F9">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-direction: column; gap: 36px">
-<div style="display: flex; flex-direction: column; gap: 12px; max-width: 820px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #1F4E79">Oracle Fusion Federal · how a modernization runs</div>
-<h2 style="margin: 0; font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">From EBS to Fusion in five phases, five gates and one rule.</h2>
-<p style="margin: 0; font-size: 17px; color: #3A4756">Nothing goes live, and EBS is not switched off, until every data object, report, form and interface is reconciled and signed by a named agency owner.</p>
-</div>
-
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 72px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">PMO as a Service · for federal implementation programs</div>
+<h1 style="margin: 0; font-size: 52px; line-height: 1.08; font-weight: 700; letter-spacing: -1px">Your contract is awarded. Here is how it gets delivered.</h1>
+<p style="margin: 0; font-size: 19px; color: #3A4756; max-width: 640px">PMO as a Service turns your SOW into a complete implementation blueprint in about ten days: what your vendor owes, what your agency owes, and what nobody has covered yet.</p>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; color: #4A5868">FITS THE FEDERAL M3 LIFECYCLE</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px">
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1F4E79; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 600; color: #4A5868">M3 Phase 0</span>
-<span style="font-size: 16px; font-weight: 700">Assessment</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Vision, scope and business case</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00; margin-top: 6px">Sponsor sign-off</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1F4E79; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 600; color: #4A5868">M3 Phase 1</span>
-<span style="font-size: 16px; font-weight: 700">Readiness</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Governance, EBS inventory, TORB intake</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00; margin-top: 6px">Tollgate 1</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1F4E79; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 600; color: #4A5868">M3 Phase 2</span>
-<span style="font-size: 16px; font-weight: 700">Selection</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Task order award, data cleansing</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00; margin-top: 6px">Tollgate 2 · Gate 1</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1F4E79; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 600; color: #4A5868">M3 Phase 3</span>
-<span style="font-size: 16px; font-weight: 700">Engagement</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Fit-gap, design, security design</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00; margin-top: 6px">Tollgate 3 · Gate 2</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1F4E79; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 600; color: #4A5868">M3 Phase 4</span>
-<span style="font-size: 16px; font-weight: 700">Migration</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Build, mocks, testing, ATO, cutover</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00; margin-top: 6px">Tollgate 4 · Gates 3–4</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1F4E79; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 600; color: #4A5868">M3 Phase 5</span>
-<span style="font-size: 16px; font-weight: 700">Operations</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Hypercare, updates, EBS retirement</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00; margin-top: 6px">Gate 5</span>
-</div>
-
-</div>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; color: #4A5868">DELIVERY PHASES · SELECT ONE</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
-
-<button type="button" data-fx="0" aria-pressed="true" style="text-align: left; font-family: inherit; padding: 18px; border-radius: 10px; border: 2px solid #1F4E79; background: #1F4E79; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 120px">
-<span style="font-size: 12.5px; font-weight: 600; color: #D5E0EC">Phase 1 · Months 1–7</span>
-<span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Assess and Plan</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #F6C760">Gate 1 · Plan approved</span>
-</button>
-
-<button type="button" data-fx="1" aria-pressed="false" style="text-align: left; font-family: inherit; padding: 18px; border-radius: 10px; border: 2px solid #DDE4EC; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 120px">
-<span style="font-size: 12.5px; font-weight: 600; color: #4A5868">Phase 2 · Months 8–19</span>
-<span style="font-size: 17px; font-weight: 700; color: #1B2430">Core Financials</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00">Gates 2 and 3 · Design; Build and test</span>
-</button>
-
-<button type="button" data-fx="2" aria-pressed="false" style="text-align: left; font-family: inherit; padding: 18px; border-radius: 10px; border: 2px solid #DDE4EC; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 120px">
-<span style="font-size: 12.5px; font-weight: 600; color: #4A5868">Phase 3 · Months 11–19</span>
-<span style="font-size: 17px; font-weight: 700; color: #1B2430">Procurement and Projects</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00">Design checkpoint · then Gate 3</span>
-</button>
-
-<button type="button" data-fx="3" aria-pressed="false" style="text-align: left; font-family: inherit; padding: 18px; border-radius: 10px; border: 2px solid #DDE4EC; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 120px">
-<span style="font-size: 12.5px; font-weight: 600; color: #4A5868">Phase 4 · Months 17–25</span>
-<span style="font-size: 17px; font-weight: 700; color: #1B2430">Conversion and Cutover</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00">Gate 4 · Go-live (go / no-go)</span>
-</button>
-
-<button type="button" data-fx="4" aria-pressed="false" style="text-align: left; font-family: inherit; padding: 18px; border-radius: 10px; border: 2px solid #DDE4EC; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 120px">
-<span style="font-size: 12.5px; font-weight: 600; color: #4A5868">Phase 5 · Months 23–34</span>
-<span style="font-size: 17px; font-weight: 700; color: #1B2430">Year-End and Stabilization</span>
-<span style="font-size: 12.5px; font-weight: 600; color: #8A4B00">Gate 5 · EBS shutdown</span>
-</button>
-
-</div>
-<div data-fx-panel="0" style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
-<div><div style="font-size: 13px; font-weight: 600; color: #4A5868; margin-bottom: 8px">KEY STEPS</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>EBS inventory: reports, forms, interfaces, data and customizations, each with an owner</li><li>Fit-gap with scripted demonstrations against the FM capability framework</li><li>Chart of accounts and crosswalk</li><li>Business case, TORB intake and task order (SIN 518210FM)</li><li>Security categorization; FedRAMP package reviewed</li></ul></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #8A4B00; margin-bottom: 8px">GATE EVIDENCE</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Every legacy item has a disposition and a reconciliation owner</li><li>Fit-gap and chart of accounts approved</li><li>Acquisition complete</li></ul>
-<div style="font-size: 13.5px; color: #4A5868; margin-top: 10px">Decided by the Executive Steering Committee</div></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #1F4E79; margin-bottom: 8px">PMO ANALYST HELPS BY</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6">Reading the SOW and legacy inventory, drafting the obligations register, roadmap and fit-gap questions.</p></div>
-</div>
-<div data-fx-panel="1" hidden style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
-<div><div style="font-size: 13px; font-weight: 600; color: #4A5868; margin-bottom: 8px">KEY STEPS</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Design GL, Budgetary Control, AP, AR, assets, cash and federal reporting</li><li>Extensions reviewed by the FM QSMO Task Order Review Board</li><li>Configure in iterations with process-owner demos</li><li>Mock conversion 1; system, integration, security, performance and Section 508 testing</li><li>System security plan and privacy impact assessment</li></ul></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #8A4B00; margin-bottom: 8px">GATE EVIDENCE</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Designs signed; TORB review complete</li><li>All tests passed for core and procure-to-pay</li><li>Mock conversions reconciled to target; report tie-outs signed</li><li>Every requirement traced to a passed test</li></ul>
-<div style="font-size: 13.5px; color: #4A5868; margin-top: 10px">Decided by the Executive Steering Committee</div></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #1F4E79; margin-bottom: 8px">PMO ANALYST HELPS BY</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6">Tracing requirements to tests, checking design decisions against the fit-gap and flagging schedule risk.</p></div>
-</div>
-<div data-fx-panel="2" hidden style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
-<div><div style="font-size: 13px; font-weight: 600; color: #4A5868; margin-bottom: 8px">KEY STEPS</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Purchasing, self-service procurement, projects and reimbursables</li><li>Contract writing interface and G-Invoicing</li><li>Open obligations reconciled by fund (three-number rule)</li><li>Procure-to-pay system testing</li></ul></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #8A4B00; margin-bottom: 8px">GATE EVIDENCE</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Procurement and projects designs signed</li><li>Procure-to-pay testing passed and counted in Gate 3</li></ul>
-<div style="font-size: 13.5px; color: #4A5868; margin-top: 10px">Decided by the Design Authority</div></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #1F4E79; margin-bottom: 8px">PMO ANALYST HELPS BY</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6">Checking open-obligation tie-outs and the contract writing interface against acceptance criteria.</p></div>
-</div>
-<div data-fx-panel="3" hidden style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
-<div><div style="font-size: 13px; font-weight: 600; color: #4A5868; margin-bottom: 8px">KEY STEPS</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Mock 2 and Mock 3 (full volume) with report and form tie-outs</li><li>Super-user training, then UAT on reconciled data</li><li>Independent security assessment and ATO</li><li>Dress rehearsal, cutover and parallel run</li></ul></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #8A4B00; margin-bottom: 8px">GATE EVIDENCE</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Dress rehearsal 100% reconciled and signed</li><li>UAT signed; users trained</li><li>ATO granted</li><li>Treasury payment test accepted</li><li>No open severity 1–2 defects</li></ul>
-<div style="font-size: 13.5px; color: #4A5868; margin-top: 10px">Decided by the Executive Steering Committee</div></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #1F4E79; margin-bottom: 8px">PMO ANALYST HELPS BY</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6">Building the go / no-go evidence pack and tracking every reconciliation item to sign-off.</p></div>
-</div>
-<div data-fx-panel="4" hidden style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px">
-<div><div style="font-size: 13px; font-weight: 600; color: #4A5868; margin-bottom: 8px">KEY STEPS</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Hypercare; first close and GTAS in Fusion</li><li>Post-conversion data clean-up</li><li>Quarterly Oracle update regression; ATO continuous monitoring</li><li>EBS archive verified; first federal year-end</li></ul></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #8A4B00; margin-bottom: 8px">GATE EVIDENCE</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Parallel run differences explained</li><li>All reconciliations signed</li><li>Archive verified; first close and GTAS accepted</li></ul>
-<div style="font-size: 13.5px; color: #4A5868; margin-top: 10px">Decided by the Executive Steering Committee</div></div>
-<div><div style="font-size: 13px; font-weight: 600; color: #1F4E79; margin-bottom: 8px">PMO ANALYST HELPS BY</div>
-<p style="margin: 0; font-size: 15px; line-height: 1.6">Tracking hypercare issues, parallel-run differences and benefits against the business case.</p></div>
-</div>
-</div>
-
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 13px; font-weight: 600; color: #4A5868">RECONCILIATION · PROVE FUSION MATCHES EBS, CYCLE AFTER CYCLE</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1E6B3A; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 700; color: #1E6B3A">1</span>
-<span style="font-size: 15px; font-weight: 700">Mock 1</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Extracts, crosswalk and loads proven</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1E6B3A; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 700; color: #1E6B3A">2</span>
-<span style="font-size: 15px; font-weight: 700">Mock 2</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">95% of objects tie</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1E6B3A; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 700; color: #1E6B3A">3</span>
-<span style="font-size: 15px; font-weight: 700">Mock 3</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Full volume; 99% tie, all differences explained</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1E6B3A; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 700; color: #1E6B3A">4</span>
-<span style="font-size: 15px; font-weight: 700">Dress rehearsal</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">100% tie or explained; owners sign</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1E6B3A; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 700; color: #1E6B3A">5</span>
-<span style="font-size: 15px; font-weight: 700">Cutover</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">100% signed before users enter work</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1E6B3A; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 700; color: #1E6B3A">6</span>
-<span style="font-size: 15px; font-weight: 700">Parallel run</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Trial balance, funds, GTAS, FBWT and payments match</span>
-</div>
-
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-top: 4px solid #1E6B3A; border-radius: 0 0 10px 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-size: 12px; font-weight: 700; color: #1E6B3A">7</span>
-<span style="font-size: 15px; font-weight: 700">EBS shutdown</span>
-<span style="font-size: 13.5px; color: #3A4756; line-height: 1.45">Archive verified; retirement signed</span>
-</div>
-
-</div>
-</div>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 24px">
-<div style="font-size: 13px; font-weight: 600; color: #4A5868; margin-bottom: 12px">TESTED BEFORE GO-LIVE · EACH WITH ENTRY AND EXIT CRITERIA</div>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #4A5868">Modernizations we support</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">Configuration / unit</span><span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">System</span><span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">Integration (Treasury, SAM.gov)</span><span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">Conversion</span><span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">Security</span><span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">Performance</span><span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">Section 508</span><span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">User acceptance</span><span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">Parallel run</span><span style="padding: 6px 12px; border-radius: 6px; background: #E3ECF5; color: #14324F; font-size: 13.5px; font-weight: 600">Quarterly regression</span>
+<a href="track-fusion.html" style="background: #FFFFFF; border: 1.5px solid {{navy}}; color: {{navy}}; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-size: 14.5px; font-weight: 600">Oracle Fusion Federal Financials</a><a href="track-epm.html" style="background: #FFFFFF; border: 1.5px solid {{navy}}; color: {{navy}}; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-size: 14.5px; font-weight: 600">Oracle EPM</a><a href="track-prism.html" style="background: #FFFFFF; border: 1.5px solid {{navy}}; color: {{navy}}; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-size: 14.5px; font-weight: 600">Acquisition systems (Unison PRISM)</a><a href="track-generic.html" style="background: #FFFFFF; border: 1.5px solid {{navy}}; color: {{navy}}; text-decoration: none; border-radius: 999px; padding: 8px 14px; font-size: 14.5px; font-weight: 600">Any federal modernization</a>
 </div>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 24px">
-<div style="font-size: 13px; font-weight: 600; color: #9B1C1C; margin-bottom: 10px">GO-LIVE NEEDS ALL OF THESE</div>
-<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.65"><li>Every converted object reconciled and signed</li><li>Trial balance and funds available tie to EBS</li><li>ATO granted by the Authorizing Official</li><li>Treasury payment test accepted</li><li>UAT signed; users trained and roles assigned</li><li>No open severity 1–2 defects; rollback plan ready</li></ul>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="submit-sow.html" style="background: {{navy}}; color: #FFFFFF; border: 1.5px solid {{navy}}; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Submit a SOW</a><a href="sample.html" style="background: #FFFFFF; color: {{navy}}; border: 1.5px solid {{navy}}; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">See a sample blueprint</a></div>
+<span style="font-size: 14px; color: #4A5868">No contract yet? <a href="assessment.html" style="font-weight: 600">Start with a free readiness assessment</a>.</span>
 </div>
-</div>
-
-<p style="margin: 0; font-size: 13.5px; color: #4A5868; line-height: 1.6">Aligned with GSA’s Modernization and Migration Management (M3) Playbook, Treasury’s Guide to the FM Marketplace (May 2026), the Financial Management Capability Framework, NIST risk management (ATO) and GAO’s leading practices for financial system data migration. A standard program runs about 34 months, with go-live around month 22; the PMO Analyst scales this to your contract dates and flags anything compressed.</p>
-</div>
-</section>
-
-<section id="about" style="background: #F1F5F9">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #1F4E79">About</div>
-<h2 style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Principal-led, woman-owned, federal-only.</h2>
-<p style="margin: 0; font-size: 17px; color: #3A4756">Millenium Software Solutions is led by Founding Principal Roopa Kunthe, a senior federal program and portfolio manager with 25+ years across seven federal agencies, Oracle federal financials and enterprise PMO governance.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500">PMP</span>
-<span style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500">PMI-CPMAI</span>
-<span style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500">Certified ScrumMaster</span>
-<span style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500">AWS Cloud Practitioner</span>
-<span style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500">Active DoD Secret clearance</span>
-</div>
-</div>
-<div style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px; font-size: 15px">
-<h3 style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #1F4E79">Company data</h3>
-<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 12px">
-<span style="color: #4A5868">UEI</span><span style="font-weight: 600">PBHZJYJ1M8P2</span>
-<span style="color: #4A5868">CAGE</span><span style="font-weight: 600">36LY5</span>
-<span style="color: #4A5868">Status</span><span style="font-weight: 600">SBA-certified WOSB</span>
-<span style="color: #4A5868">NAICS</span><span style="font-weight: 600">541611, 541512, 541511, 541519</span>
-<span style="color: #4A5868">Location</span><span style="font-weight: 600">Ashburn, Virginia</span>
-</div>
-<a href="#" style="margin-top: 8px; font-weight: 600">Download capability statement (PDF)</a>
+<div style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #4A5868">From a sample blueprint · fictional agency</div>
+<div style="display: flex; gap: 14px; align-items: baseline; border-bottom: 1px solid #DDE4EC; padding-bottom: 10px"><span style="font-size: 30px; font-weight: 700; color: {{navy}}; min-width: 52px; font-variant-numeric: tabular-nums">32</span><span style="font-size: 15px">vendor obligations, each cited to the SOW</span></div><div style="display: flex; gap: 14px; align-items: baseline; border-bottom: 1px solid #DDE4EC; padding-bottom: 10px"><span style="font-size: 30px; font-weight: 700; color: {{navy}}; min-width: 52px; font-variant-numeric: tabular-nums">15</span><span style="font-size: 15px">agency obligations, each with a date</span></div><div style="display: flex; gap: 14px; align-items: baseline; border-bottom: 1px solid #DDE4EC; padding-bottom: 10px"><span style="font-size: 30px; font-weight: 700; color: {{navy}}; min-width: 52px; font-variant-numeric: tabular-nums">22</span><span style="font-size: 15px">federal requirements with an owner and evidence</span></div><div style="display: flex; gap: 14px; align-items: baseline; border-bottom: 1px solid #DDE4EC; padding-bottom: 10px"><span style="font-size: 30px; font-weight: 700; color: {{navy}}; min-width: 52px; font-variant-numeric: tabular-nums">8</span><span style="font-size: 15px">SOW gaps that need action before kickoff</span></div>
+<a href="sample.html" style="font-size: 15px; font-weight: 600">Open the sample →</a>
 </div>
 </div>
 </section>
-
-<section style="background: #1F4E79; color: #FFFFFF">
-<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<section id="tracks" style="background: #F1F5F9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">Modernizations we support</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">Oracle Fusion, Oracle EPM, acquisition systems, and any federal modernization.</h2>
+<p style="margin: 0; font-size: 17px; color: #3A4756">Each comes with its own delivery method, templates, compliance items and typical risks.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<a href="track-fusion.html" style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1B2430">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Modernization</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Oracle Fusion Federal Financials</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">EBS R12.2 Federal Financials to Oracle Fusion Cloud ERP. Five phases, five gates; nothing goes live until every converted object is reconciled and signed.</p>
+<span style="font-size: 14.5px; font-weight: 600; color: {{navy}}; margin-top: auto">Learn more →</span>
+</a>
+<a href="track-epm.html" style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1B2430">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Modernization</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Oracle EPM</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Hyperion to Oracle EPM Cloud: lift and shift, budget formulation, budget execution and financial close, with the numbers proven at every step.</p>
+<span style="font-size: 14.5px; font-weight: 600; color: {{navy}}; margin-top: auto">Learn more →</span>
+</a>
+<a href="track-prism.html" style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1B2430">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Modernization</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Acquisition systems (Unison PRISM)</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">A legacy acquisition management system to Unison PRISM SaaS on AWS: fit-to-standard, in-flight contract actions, FPDS and SAM.gov.</p>
+<span style="font-size: 14.5px; font-weight: 600; color: {{navy}}; margin-top: auto">Learn more →</span>
+</a>
+<a href="track-generic.html" style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1B2430">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Modernization</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Any federal modernization</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Any other federal system replacement, on the same twelve-section blueprint and federal requirements.</p>
+<span style="font-size: 14.5px; font-weight: 600; color: {{navy}}; margin-top: auto">Learn more →</span>
+</a>
+</div>
+</div>
+</section>
+<section style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">Why it matters</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">After award, the plan is usually the vendor&#x27;s plan.</h2>
+<p style="margin: 0; font-size: 17px; color: #3A4756">The vendor&#x27;s method covers what the vendor delivers. The agency&#x27;s side, and the space between the two, is where federal modernizations get into trouble.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Gap 1</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Responsibilities fall between agency and vendor</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Data cleansing, reconciliation sign-off, partner interfaces and the ATO often belong to no one until late.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Gap 2</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Compliance is discovered late</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Security, privacy, accessibility and records requirements surface at test or go-live, when they are hardest to meet.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Gap 3</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">SOW gaps surface at go-live</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Missing decommission, parallel run or year-end support turn into contract modifications under pressure.</p>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; color: #4A5868; max-width: 860px">GAO has repeatedly reported weak data-migration and schedule practices in federal financial system modernizations, most recently in its May 2026 review of a DHS program (GAO-26-107863).</p>
+</div>
+</section>
+<section id="how" style="background: #F1F5F9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">How it works</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">Three steps from SOW to an accepted blueprint.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Step 1</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">You share the SOW</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Upload the SOW or PWS, choose the modernization, and add your policies and vendor material if you can.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Step 2</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">AI drafts, analysts verify</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">PMO Analyst agents read the SOW against GSA&#x27;s M3 Playbook, our method library and federal requirements. A Millenium analyst checks every item.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Step 3</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">You accept the baseline</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">A working session with your program manager and COR. Baseline in about ten days, with a vendor edition to share.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14.5px">
+<span style="font-weight: 600; color: #4A5868">Inputs:</span>
+<span style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 999px; padding: 6px 14px">SOW or PWS</span><span style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 999px; padding: 6px 14px">GSA M3 Playbook</span><span style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 999px; padding: 6px 14px">Software provider material</span><span style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 999px; padding: 6px 14px">Your agency policies</span>
+</div>
+</div>
+</section>
+<section style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">What PAS generates</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">From your SOW and documents: a twelve-section blueprint.</h2>
+<p style="margin: 0; font-size: 17px; color: #3A4756">The modernization changes the content, not the structure, so leaders can read any program&#x27;s blueprint the same way.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px">
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">1</span>
+<span style="font-size: 16px; font-weight: 700">Program profile</span>
+<span style="font-size: 14px; color: #3A4756">What are we implementing, under which contract, and what is assumed?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">2</span>
+<span style="font-size: 16px; font-weight: 700">Implementation framework</span>
+<span style="font-size: 14px; color: #3A4756">How will the work run, phase by phase, and who decides at each gate?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">3</span>
+<span style="font-size: 16px; font-weight: 700">Responsibility model</span>
+<span style="font-size: 14px; color: #3A4756">Who does what: agency, vendor, SaaS provider and other stakeholders?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">4</span>
+<span style="font-size: 16px; font-weight: 700">Vendor obligations and acceptance</span>
+<span style="font-size: 14px; color: #3A4756">What exactly does the vendor owe, by when, and how is it accepted?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">5</span>
+<span style="font-size: 16px; font-weight: 700">Agency obligations</span>
+<span style="font-size: 14px; color: #3A4756">What must the agency do so the vendor can deliver?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">6</span>
+<span style="font-size: 16px; font-weight: 700">Compliance matrix</span>
+<span style="font-size: 14px; color: #3A4756">Which federal requirements apply, who owns each, and what evidence closes it?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">7</span>
+<span style="font-size: 16px; font-weight: 700">SOW gap analysis</span>
+<span style="font-size: 14px; color: #3A4756">What does the SOW leave out, leave vague, or get wrong?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">8</span>
+<span style="font-size: 16px; font-weight: 700">Integrated roadmap</span>
+<span style="font-size: 14px; color: #3A4756">When does everything happen, and is the schedule realistic?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">9</span>
+<span style="font-size: 16px; font-weight: 700">Artifact plan</span>
+<span style="font-size: 14px; color: #3A4756">Which documents does the program need, who produces each, and when?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">10</span>
+<span style="font-size: 16px; font-weight: 700">Governance and reporting cadence</span>
+<span style="font-size: 14px; color: #3A4756">Which meetings, reports and measures keep the program on track?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">11</span>
+<span style="font-size: 16px; font-weight: 700">Starter risk register</span>
+<span style="font-size: 14px; color: #3A4756">What usually goes wrong on this type of program, and what does this SOW add?</span>
+</div>
+<div style="border: 1px solid #DDE4EC; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: {{navy}}">12</span>
+<span style="font-size: 16px; font-weight: 700">Kickoff questions</span>
+<span style="font-size: 14px; color: #3A4756">What must be answered in the first weeks?</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="how-it-works.html" style="background: #FFFFFF; color: {{navy}}; border: 1.5px solid {{navy}}; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">See how it works</a></div>
+</div>
+</section>
+<section style="background: #14324F; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #C9D8E8">Who does what</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">Decisions stay with the government.</h2>
+<p style="margin: 0; font-size: 17px; color: #E3ECF5">Every activity has exactly one accountable party. Here is a preview of the responsibility model in every blueprint.</p>
+</div>
+<div style="overflow-x: auto; border: 1px solid #3D5F80; border-radius: 12px"><table style="border-collapse: collapse; width: 100%; min-width: 680px">
+<thead><tr><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: #C9D8E8; border-bottom: 1px solid #3D5F80">Activity</th><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: #C9D8E8; border-bottom: 1px solid #3D5F80">Agency</th><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: #C9D8E8; border-bottom: 1px solid #3D5F80">Vendor</th><th scope="col" style="text-align: left; padding: 12px 16px; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; color: #C9D8E8; border-bottom: 1px solid #3D5F80">SaaS provider</th></tr></thead>
+<tbody><tr><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Gate decisions and go / no-go</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Decides</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">Prepares evidence</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">–</td></tr><tr><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Configuration, build and cutover</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Approves designs</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">Accountable</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">Advises</td></tr><tr><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Reconciliation of converted data</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Data owners sign</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">Produces tie-outs</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">–</td></tr><tr><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Security authorization (ATO)</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Authorizing official decides</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">Supplies evidence</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">Owns FedRAMP authorization</td></tr><tr><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">User acceptance testing</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Process owners accountable</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">Supports</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">–</td></tr><tr><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">Deliverable acceptance</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #FFFFFF; font-weight: 600">COR accepts</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">Submits</td><td style="padding: 12px 16px; font-size: 15px; border-bottom: 1px solid #2B4A69; color: #E3ECF5">–</td></tr></tbody></table></div>
+</div>
+</section>
+<section style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">What a blueprint finds</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">Real problems, found before kickoff.</h2>
+<p style="margin: 0; font-size: 17px; color: #3A4756">Three of the findings from our sample blueprint for a fictional agency&#x27;s Oracle Fusion implementation.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Schedule</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Go-live on the first day of the fiscal year</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Year-end close in the old system and cutover would compete for the same people.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Data</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">No one named to sign reconciliation</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">The SOW asks for reconciliation reports, but not for data-owner sign-off or data cleansing.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Scope</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Decommission missing</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Switching off the legacy system is in no one&#x27;s scope, and its support contract ends two weeks after the planned shutdown.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="sample.html" style="background: #FFFFFF; color: {{navy}}; border: 1.5px solid {{navy}}; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">See the sample blueprint</a></div>
+</div>
+</section>
+<section style="background: #F1F5F9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">AI with people in control</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">AI for speed and accuracy. People for judgment.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Step 1</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Ingest</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Only agency-approved sources, inside your boundary.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Step 2</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">AI draft</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Every figure cites its source. Low-confidence items are flagged.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Step 3</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Analyst verifies</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">A named Millenium analyst checks, corrects and signs off.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Step 4</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Federal decision</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">The government owner accepts or decides.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">Step 5</div>
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Log and learn</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">The audit trail keeps the draft, the edits and the decision.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="how-ai-agents-work.html" style="background: #FFFFFF; color: {{navy}}; border: 1.5px solid {{navy}}; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">How our AI agents work</a><a href="security.html" style="background: #FFFFFF; color: {{navy}}; border: 1.5px solid {{navy}}; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Security and Trust</a></div>
+</div>
+</section>
+<section style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">Coming next</div>
+<h2 style="margin: 0; font-size: 26px; font-weight: 700">Before award: acquisition planning</h2>
+<p style="margin: 0; font-size: 16px; color: #3A4756">From business case and market research to an acquisition strategy and a SOW that can actually be delivered.</p>
+</div>
+<a href="engage.html" style="font-size: 15.5px; font-weight: 600">See ways to engage →</a>
+</div>
+</div>
+</section>
+<section style="background: {{navy}}; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 34px; line-height: 1.2; font-weight: 700">Start with a free PMO maturity assessment.</h2>
-<p style="margin: 0; font-size: 17px; color: #E3ECF5">A short working session on where your PMO stands against FITARA, OMB A-130 and PMI practice, and the first three steps to close the gaps.</p>
+<h2 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">Have an awarded SOW?</h2>
+<p style="margin: 0; font-size: 17px; color: #E3ECF5">Send it to us. We return a draft blueprint for review, then work with your team to a baseline in about ten days.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="submit-sow.html" style="background: #FFFFFF; color: #1F4E79; text-decoration: none; padding: 16px 26px; border-radius: 8px; font-weight: 700; font-size: 16px">I have a SOW or PWS</a>
-<a href="assessment.html" style="color: #FFFFFF; text-decoration: none; padding: 16px 26px; border-radius: 8px; font-weight: 700; font-size: 16px; border: 1.5px solid #FFFFFF">No SOW yet: request assessment</a>
-</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="submit-sow.html" style="background: #FFFFFF; color: {{navy}}; border: 1.5px solid #FFFFFF; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Submit a SOW</a><a href="assessment.html" style="background: transparent; color: #FFFFFF; border: 1.5px solid #FFFFFF; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">No contract yet: free assessment</a></div>
 </div>
 </section>
 
 <footer style="background: #0F2438; color: #C9D8E8">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-size: 14.5px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; font-size: 14.5px">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <span style="color: #FFFFFF; font-weight: 700">Millenium Software Solutions Inc.</span>
 <span>Ashburn, Virginia · SBA-certified Woman-Owned Small Business</span>
+<span>UEI PBHZJYJ1M8P2 · CAGE 36LY5</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: flex-start">
+<a href="how-it-works.html" style="color: #FFFFFF">How it works</a>
+<a href="track-fusion.html" style="color: #FFFFFF">Oracle Fusion Federal Financials</a>
+<a href="track-epm.html" style="color: #FFFFFF">Oracle EPM</a>
+<a href="track-prism.html" style="color: #FFFFFF">Acquisition systems (Unison PRISM)</a>
+<a href="track-generic.html" style="color: #FFFFFF">Federal modernization (any system)</a>
+<a href="engage.html" style="color: #FFFFFF">Ways to Engage</a>
+<a href="how-ai-agents-work.html" style="color: #FFFFFF">How our AI agents work</a>
+<a href="security.html" style="color: #FFFFFF">Security and Trust</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px; text-align: right">
 <a href="mailto:info@mss2000.ai" style="color: #FFFFFF">info@mss2000.ai</a>
-<span>mss2000.ai · © 2026</span>
+<span>© 2026</span>
 </div>
 </div>
 </footer>
 
 </div>
-
+</template>
+<div id="app"></div>
 <script>
-document.addEventListener("click", function (ev) {
-  var b = ev.target.closest("[data-fx]");
-  if (!b) return;
-  var i = b.getAttribute("data-fx");
-  document.querySelectorAll("[data-fx]").forEach(function (x) {
-    var on = x.getAttribute("data-fx") === i, s = x.querySelectorAll("span");
-    x.setAttribute("aria-pressed", on ? "true" : "false");
-    x.style.borderColor = on ? "#1F4E79" : "#DDE4EC"; x.style.background = on ? "#1F4E79" : "#FFFFFF";
-    s[0].style.color = on ? "#D5E0EC" : "#4A5868"; s[1].style.color = on ? "#FFFFFF" : "#1B2430"; s[2].style.color = on ? "#F6C760" : "#8A4B00";
+class DCLogic { constructor(props) { this.props = props || {}; } setState(o) { Object.assign(this.state, o); render(); } }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {};
+  }
+  renderVals() {
+    const navy = this.props.navy ?? '#1F4E79';
+    const s = this.state;
+    const V = { navy };
+
+    return V;
+  }
+}
+
+const comp = new Component({});
+const app = document.getElementById('app');
+const tpl = document.getElementById('tpl');
+const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
+function look(scope, path) { if (path === 'true') return true; if (path === 'false') return false; return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope); }
+function fill(str, scope) { return str.replace(HOLE, (m, p) => { const v = look(scope, p); return v == null ? '' : String(v); }); }
+function key(attr) { return (attr || '').replace(/[{}\s]/g, ''); }
+function proc(node, scope) {
+  if (node.nodeType === 3) { if (node.nodeValue.indexOf('{{') >= 0) node.nodeValue = fill(node.nodeValue, scope); return; }
+  if (node.nodeType !== 1) return;
+  if (node.tagName === 'SC-FOR') {
+    const list = look(scope, key(node.getAttribute('list'))) || [];
+    const as = node.getAttribute('as'); const frag = document.createDocumentFragment();
+    list.forEach((item) => { const s = Object.assign({}, scope); s[as] = item;
+      Array.from(node.childNodes).forEach((c) => { const k = c.cloneNode(true); frag.appendChild(k); proc(k, s); }); });
+    node.replaceWith(frag); return;
+  }
+  if (node.tagName === 'SC-IF') {
+    const v = look(scope, key(node.getAttribute('value')));
+    const frag = document.createDocumentFragment();
+    if (v) Array.from(node.childNodes).forEach((c) => { const k = c.cloneNode(true); frag.appendChild(k); proc(k, scope); });
+    node.replaceWith(frag); return;
+  }
+  Array.from(node.attributes).forEach((a) => {
+    if (a.name === 'onclick') { const fn = look(scope, key(a.value)); node.removeAttribute('onclick'); if (typeof fn === 'function') node.addEventListener('click', fn); }
+    else if (a.value.indexOf('{{') >= 0) a.value = fill(a.value, scope);
   });
-  document.querySelectorAll("[data-fx-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-fx-panel") !== i; });
-});
+  Array.from(node.childNodes).forEach((c) => proc(c, scope));
+}
+function render() {
+  const all = Array.from(app.querySelectorAll('button')); const idx = all.indexOf(document.activeElement);
+  const frag = tpl.content.cloneNode(true);
+  const vals = comp.renderVals();
+  Array.from(frag.childNodes).forEach((c) => proc(c, vals));
+  app.replaceChildren(frag);
+  if (idx >= 0) { const b = app.querySelectorAll('button')[idx]; if (b) b.focus({ preventScroll: true }); }
+}
+render();
+
 </script>
 </body>
 </html>

@@ -4,35 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Our AI Agents Work – Millenium Software Solutions</title>
-<meta name="description" content="How PMO Analyst's AI agents take in information, think, act and check their work, and where agency staff stay in control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#FFFFFF}
 a{color:#1F4E79}a:hover{color:#14324F}
-button:focus-visible,a:focus-visible{outline:3px solid #F6C760;outline-offset:2px}
-@media (max-width: 640px){h1{font-size:36px!important}h2{font-size:28px!important}}
 </style>
+<style>button:focus-visible,a:focus-visible{outline:3px solid #F6C760;outline-offset:2px}@media (max-width:640px){h1{font-size:34px!important}h2{font-size:27px!important}}</style>
 </head>
 <body>
 <template id="tpl">
 <div style="width: 100%; font-family: Inter, Arial, sans-serif; color: #1B2430; background: #FFFFFF; line-height: 1.5">
 
 <header style="border-bottom: 1px solid #DDE4EC; background: #FFFFFF">
-<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1B2430">
 <span style="width: 40px; height: 40px; border-radius: 8px; background: {{navy}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; letter-spacing: 0.5px">MSS</span>
 <span style="display: flex; flex-direction: column">
 <span style="font-weight: 700; font-size: 16px">Millenium Software Solutions</span>
-<span style="font-size: 12.5px; color: #4A5868">PMO as a Service for federal agencies</span>
+<span style="font-size: 12.5px; color: #4A5868">PMO as a Service for federal programs</span>
 </span>
 </a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
-<a href="index.html" style="color: #1B2430; text-decoration: none">Home</a>
-<a href="#anatomy" style="color: #1B2430; text-decoration: none">Parts of an agent</a>
-<a href="#patterns" style="color: #1B2430; text-decoration: none">How agents work</a>
-<a href="#guardrails" style="color: #1B2430; text-decoration: none">Guardrails</a>
-<a href="assessment.html" style="background: {{navy}}; color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Request free assessment</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px">
+<a href="how-it-works.html" style="color: #1B2430; text-decoration: none; font-weight: 500">How it works</a>
+<a href="tracks.html" style="color: #1B2430; text-decoration: none; font-weight: 500">Modernizations</a>
+<a href="sample.html" style="color: #1B2430; text-decoration: none; font-weight: 500">Sample</a>
+<a href="security.html" style="color: #1B2430; text-decoration: none; font-weight: 500">AI and Security</a>
+<a href="about.html" style="color: #1B2430; text-decoration: none; font-weight: 500">About</a>
+<a href="assessment.html" style="color: {{navy}}; text-decoration: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1.5px solid {{navy}}">Free assessment</a>
+<a href="submit-sow.html" style="background: {{navy}}; color: #FFFFFF; text-decoration: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Submit a SOW</a>
 </div>
 </nav>
 </header>
@@ -223,7 +223,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #F6C760;outline-offset:2p
 <div id="app"></div>
 <script>
 class DCLogic { constructor(props) { this.props = props || {}; } setState(o) { Object.assign(this.state, o); render(); } }
-const Component = (class Component extends DCLogic {
+class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { part: 'reason', pat: 0, step: 0 };
@@ -320,46 +320,47 @@ const Component = (class Component extends DCLogic {
       prev: () => this.setState({ step: Math.max(0, st - 1) }),
       next: () => this.setState({ step: Math.min(n - 1, st + 1) }) };
   }
-});
+}
+
 const comp = new Component({});
 const app = document.getElementById('app');
 const tpl = document.getElementById('tpl');
 const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
-function look(scope, path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope); }
+function look(scope, path) { if (path === 'true') return true; if (path === 'false') return false; return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope); }
 function fill(str, scope) { return str.replace(HOLE, (m, p) => { const v = look(scope, p); return v == null ? '' : String(v); }); }
+function key(attr) { return (attr || '').replace(/[{}\s]/g, ''); }
 function proc(node, scope) {
   if (node.nodeType === 3) { if (node.nodeValue.indexOf('{{') >= 0) node.nodeValue = fill(node.nodeValue, scope); return; }
   if (node.nodeType !== 1) return;
   if (node.tagName === 'SC-FOR') {
-    const list = look(scope, node.getAttribute('list').replace(/[{}\s]/g, '')) || [];
-    const as = node.getAttribute('as');
+    const list = look(scope, key(node.getAttribute('list'))) || [];
+    const as = node.getAttribute('as'); const frag = document.createDocumentFragment();
+    list.forEach((item) => { const s = Object.assign({}, scope); s[as] = item;
+      Array.from(node.childNodes).forEach((c) => { const k = c.cloneNode(true); frag.appendChild(k); proc(k, s); }); });
+    node.replaceWith(frag); return;
+  }
+  if (node.tagName === 'SC-IF') {
+    const v = look(scope, key(node.getAttribute('value')));
     const frag = document.createDocumentFragment();
-    list.forEach((item) => {
-      const s = Object.assign({}, scope); s[as] = item;
-      Array.from(node.childNodes).forEach((c) => { const k = c.cloneNode(true); frag.appendChild(k); proc(k, s); });
-    });
-    node.replaceWith(frag);
-    return;
+    if (v) Array.from(node.childNodes).forEach((c) => { const k = c.cloneNode(true); frag.appendChild(k); proc(k, scope); });
+    node.replaceWith(frag); return;
   }
   Array.from(node.attributes).forEach((a) => {
-    if (a.name === 'onclick') {
-      const m = /\{\{\s*([\w.]+)\s*\}\}/.exec(a.value); const fn = m && look(scope, m[1]);
-      node.removeAttribute('onclick'); if (typeof fn === 'function') node.addEventListener('click', fn);
-    } else if (a.value.indexOf('{{') >= 0) a.value = fill(a.value, scope);
+    if (a.name === 'onclick') { const fn = look(scope, key(a.value)); node.removeAttribute('onclick'); if (typeof fn === 'function') node.addEventListener('click', fn); }
+    else if (a.value.indexOf('{{') >= 0) a.value = fill(a.value, scope);
   });
   Array.from(node.childNodes).forEach((c) => proc(c, scope));
 }
 function render() {
-  const active = document.activeElement;
-  const all = Array.from(app.querySelectorAll('button'));
-  const idx = all.indexOf(active);
-  const vals = comp.renderVals();
+  const all = Array.from(app.querySelectorAll('button')); const idx = all.indexOf(document.activeElement);
   const frag = tpl.content.cloneNode(true);
+  const vals = comp.renderVals();
   Array.from(frag.childNodes).forEach((c) => proc(c, vals));
   app.replaceChildren(frag);
   if (idx >= 0) { const b = app.querySelectorAll('button')[idx]; if (b) b.focus({ preventScroll: true }); }
 }
 render();
+
 </script>
 </body>
 </html>

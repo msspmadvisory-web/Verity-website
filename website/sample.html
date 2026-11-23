@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Blueprint – PMO as a Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F4E79}a:hover{color:#14324F}
+</style>
+<style>button:focus-visible,a:focus-visible{outline:3px solid #F6C760;outline-offset:2px}@media (max-width:640px){h1{font-size:34px!important}h2{font-size:27px!important}}</style>
+</head>
+<body>
+<template id="tpl">
+<div style="width: 100%; font-family: Inter, Arial, sans-serif; color: #1B2430; background: #FFFFFF; line-height: 1.5">
+
+<header style="border-bottom: 1px solid #DDE4EC; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1B2430">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: {{navy}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; letter-spacing: 0.5px">MSS</span>
+<span style="display: flex; flex-direction: column">
+<span style="font-weight: 700; font-size: 16px">Millenium Software Solutions</span>
+<span style="font-size: 12.5px; color: #4A5868">PMO as a Service for federal programs</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px">
+<a href="how-it-works.html" style="color: #1B2430; text-decoration: none; font-weight: 500">How it works</a>
+<a href="tracks.html" style="color: #1B2430; text-decoration: none; font-weight: 500">Modernizations</a>
+<a href="sample.html" style="color: #1F4E79; text-decoration: none; font-weight: 600" aria-current="page">Sample</a>
+<a href="security.html" style="color: #1B2430; text-decoration: none; font-weight: 500">AI and Security</a>
+<a href="about.html" style="color: #1B2430; text-decoration: none; font-weight: 500">About</a>
+<a href="assessment.html" style="color: {{navy}}; text-decoration: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1.5px solid {{navy}}">Free assessment</a>
+<a href="submit-sow.html" style="background: {{navy}}; color: #FFFFFF; text-decoration: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Submit a SOW</a>
+</div>
+</nav>
+</header>
+
+<section style="background: #F1F5F9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 64px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">Sample Blueprint · fictional</div>
+<h1 style="margin: 0; font-size: 48px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">A complete blueprint for an Oracle Fusion implementation.</h1>
+<p style="margin: 0; font-size: 19px; color: #3A4756">Built from a sample SOW for a fictional agency (FRMA) and a fictional vendor. Same structure, depth and checks as a real engagement.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 26px; font-weight: 700; color: {{navy}}">1 Oct 2028</span><span style="font-size: 14.5px; color: #3A4756">Go-live in the SOW</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 26px; font-weight: 700; color: {{navy}}">32</span><span style="font-size: 14.5px; color: #3A4756">Vendor obligations, each cited</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 26px; font-weight: 700; color: {{navy}}">15</span><span style="font-size: 14.5px; color: #3A4756">Agency obligations with dates</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 26px; font-weight: 700; color: {{navy}}">8 + 12</span><span style="font-size: 14.5px; color: #3A4756">Checks missing or partly covered</span></div>
+</div>
+</div>
+</section>
+<section style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">Executive summary</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">Eight findings that matter most.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Finding 1</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Go-live falls on 1 October, the day after fiscal year-end in the old system.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Finding 2</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Vendor support ends before the legacy shutdown and the first year-end in the new system.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Finding 3</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">No one is named to sign reconciliation, and data cleansing is unassigned.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Finding 4</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Legacy decommission and archive are missing; the legacy support contract ends two weeks after the planned shutdown.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Finding 5</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">The SOW lets the contractor approve configuration changes, a government decision.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Finding 6</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">No parallel run and no year-end support are in scope.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Finding 7</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Acceptance criteria are vague and there are no service levels.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #1B2430">Finding 8</h3>
+<p style="margin: 0; font-size: 15px; color: #3A4756">Agency duties are understated: ‘SMEs as needed’ hides 15 agency obligations.</p>
+</div>
+</div>
+</div>
+</section>
+<section style="background: #F1F5F9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">Walk through the blueprint</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">Excerpts from four sections.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px">
+<sc-for list="{{wTabs}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.go}}" aria-pressed="{{t.sel}}" style="text-align: left; font-family: inherit; padding: 16px; border-radius: 10px; border: 2px solid {{t.border}}; background: {{t.bg}}; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 96px">
+<span style="font-size: 16.5px; font-weight: 700; color: {{t.color}}">{{t.name}}</span>
+</button>
+</sc-for>
+</div>
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px"><div role="table" aria-label="Blueprint excerpt" style="min-width: 760px">
+<div role="row" style="display: grid; grid-template-columns: 2fr 2fr 1fr 1.6fr; border-bottom: 2px solid #DDE4EC"><div role="columnheader" style="padding: 12px 14px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #4A5868">{{w.h.a}}</div><div role="columnheader" style="padding: 12px 14px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #4A5868">{{w.h.b}}</div><div role="columnheader" style="padding: 12px 14px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #4A5868">{{w.h.c}}</div><div role="columnheader" style="padding: 12px 14px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #4A5868">{{w.h.d}}</div></div>
+<sc-for list="{{w.rows}}" as="r" hint-placeholder-count="6"><div role="row" style="display: grid; grid-template-columns: 2fr 2fr 1fr 1.6fr; border-bottom: 1px solid #DDE4EC">
+<div role="cell" style="padding: 12px 14px; font-size: 14.5px; font-weight: 600">{{r.a}}</div>
+<div role="cell" style="padding: 12px 14px; font-size: 14.5px">{{r.b}}</div>
+<div role="cell" style="padding: 12px 14px; font-size: 14.5px">{{r.c}}</div>
+<div role="cell" style="padding: 12px 14px; font-size: 14.5px">{{r.d}}</div>
+</div></sc-for></div></div>
+</div>
+</section>
+<section style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 360px; min-width: 0"><div style="display: flex; flex-direction: column; gap: 14px; max-width: 820px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">Request the full sample</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 700; letter-spacing: -0.8px">Get the complete document and workbook.</h2>
+<p style="margin: 0; font-size: 17px; color: #3A4756">The 12-section blueprint, the filled workbook and the sample SOW it came from. We send it by email.</p>
+</div></div>
+<form aria-label="Request the full sample" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="s-name" style="font-size: 14px; font-weight: 600">Full name</label><input id="s-name" type="text" autocomplete="name" style="font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid #A9B6C4; border-radius: 8px; min-height: 44px; box-sizing: border-box"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="s-email" style="font-size: 14px; font-weight: 600">Work email</label><input id="s-email" type="email" autocomplete="email" style="font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid #A9B6C4; border-radius: 8px; min-height: 44px; box-sizing: border-box"></div><div style="display: flex; flex-direction: column; gap: 6px"><label for="s-org" style="font-size: 14px; font-weight: 600">Agency or organization</label><input id="s-org" type="text" autocomplete="organization" style="font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid #A9B6C4; border-radius: 8px; min-height: 44px; box-sizing: border-box"></div>
+<button type="button" style="font: inherit; background: {{navy}}; color: #FFFFFF; border: none; border-radius: 8px; padding: 14px 22px; font-size: 16px; font-weight: 700; min-height: 48px; cursor: pointer; align-self: flex-start">Send me the sample</button>
+</form>
+</div>
+</div>
+</section>
+<section style="background: {{navy}}; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">Want this for your program?</h2>
+<p style="margin: 0; font-size: 17px; color: #E3ECF5">Send your SOW and we return a draft blueprint for review.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="submit-sow.html" style="background: #FFFFFF; color: {{navy}}; border: 1.5px solid #FFFFFF; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Submit a SOW</a><a href="how-it-works.html" style="background: transparent; color: #FFFFFF; border: 1.5px solid #FFFFFF; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: 16px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">See how it works</a></div>
+</div>
+</section>
+
+<footer style="background: #0F2438; color: #C9D8E8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; font-size: 14.5px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="color: #FFFFFF; font-weight: 700">Millenium Software Solutions Inc.</span>
+<span>Ashburn, Virginia · SBA-certified Woman-Owned Small Business</span>
+<span>UEI PBHZJYJ1M8P2 · CAGE 36LY5</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: flex-start">
+<a href="how-it-works.html" style="color: #FFFFFF">How it works</a>
+<a href="track-fusion.html" style="color: #FFFFFF">Oracle Fusion Federal Financials</a>
+<a href="track-epm.html" style="color: #FFFFFF">Oracle EPM</a>
+<a href="track-prism.html" style="color: #FFFFFF">Acquisition systems (Unison PRISM)</a>
+<a href="track-generic.html" style="color: #FFFFFF">Federal modernization (any system)</a>
+<a href="engage.html" style="color: #FFFFFF">Ways to Engage</a>
+<a href="how-ai-agents-work.html" style="color: #FFFFFF">How our AI agents work</a>
+<a href="security.html" style="color: #FFFFFF">Security and Trust</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; text-align: right">
+<a href="mailto:info@mss2000.ai" style="color: #FFFFFF">info@mss2000.ai</a>
+<span>© 2026</span>
+</div>
+</div>
+</footer>
+
+</div>
+</template>
+<div id="app"></div>
+<script>
+class DCLogic { constructor(props) { this.props = props || {}; } setState(o) { Object.assign(this.state, o); render(); } }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {"w": 0};
+  }
+  renderVals() {
+    const navy = this.props.navy ?? '#1F4E79';
+    const s = this.state;
+    const V = { navy };
+    {
+      const L = [{"name": "SOW gaps", "h": {"a": "Check", "b": "This SOW", "c": "Result", "d": "Action"}, "rows": [{"a": "Deliverables have measurable acceptance criteria and a named accepting official", "b": "C.11.1 sets a 10-day review; C.11.3 says only ‘acceptable quality’. No criteria per deliverable.", "c": "Partly covered", "d": "Clarify at kickoff"}, {"a": "Data conversion scope, mock count and who signs reconciliation", "b": "C.6.2 three mocks; C.6.3 reports. No reconciliation sign-off owners, no cleansing responsibility, no report or form tie-out.", "c": "Partly covered", "d": "Clarify at kickoff"}, {"a": "Legacy archive and decommission responsibility", "b": "Not mentioned. EBS O&M contract ends 31 Mar 2029 (C.1.3); base period ends 31 Dec 2028.", "c": "Missing", "d": "Contract modification"}, {"a": "ATO support and FedRAMP package responsibilities", "b": "C.8.1 ‘documentation to support authorization’ only. No customer responsibility matrix, POA&M remediation or continuous monitoring support.", "c": "Partly covered", "d": "Clarify at kickoff"}, {"a": "Section 508 conformance and ACR/VPAT", "b": "C.8.2 requires compliance; no ACR/VPAT and no 508 testing.", "c": "Partly covered", "d": "Clarify at kickoff"}, {"a": "Test levels, UAT support and defect exit thresholds", "b": "C.7.2 ‘support UAT’ with no hours; C.7.3 ‘correct all defects’ with no severity thresholds.", "c": "Partly covered", "d": "Clarify at kickoff"}, {"a": "Training scope (who, how many, format) and train-the-trainer", "b": "C.9.1 train-the-trainer for 40. Organizational change management not mentioned.", "c": "Partly covered", "d": "Agency does it"}, {"a": "Hypercare duration and exit criteria", "b": "C.10.2 60 days, no exit criteria. Ends before the first quarter-end and year-end in Fusion.", "c": "Partly covered", "d": "Clarify at kickoff"}]}, {"name": "Agency obligations", "h": {"a": "Agency obligation", "b": "Owner", "c": "By", "d": "If late"}, "rows": [{"a": "Name decision-makers and SMEs for each process area, with committed availability", "b": "Agency PM", "c": "19 Jan 2027", "d": "Design decisions stall; vendor bills for idle time"}, {"a": "Review deliverables within the agreed turnaround (e.g. 10 business days)", "b": "COR", "c": "Ongoing (10 business days)", "d": "Schedule slips are attributed to the government"}, {"a": "Provide system access, accounts, environments and facilities (government-furnished)", "b": "CIO office", "c": "29 Jan 2027", "d": "Vendor cannot start; delay claims"}, {"a": "Provide legacy data extracts and documentation of the legacy system", "b": "EBS system owner", "c": "31 Mar 2027", "d": "Conversion design is based on assumptions"}, {"a": "Cleanse legacy data and confirm data owners", "b": "Data owners", "c": "2027-03-01 to 2028-04-28", "d": "Mock conversions fail; reconciliation cannot close"}, {"a": "Make policy and business process decisions (to-be processes, chart of accounts, approvals)", "b": "Process owners / CFO", "c": "1 Nov 2027", "d": "Extensions grow; design is reopened"}, {"a": "Provide identity and single sign-on integration with the agency identity provider", "b": "CIO office", "c": "29 Feb 2028", "d": "Security testing and ATO delayed"}, {"a": "Assign ISSO and authorizing official; run the agency ATO process", "b": "CIO / ISSO", "c": "ISSO by 2027-02-01; ATO decision by 2028-08-31", "d": "Go-live blocked without ATO"}]}, {"name": "Key dates", "h": {"a": "Item", "b": "Type", "c": "Date", "d": "Source"}, "rows": [{"a": "Contract award", "b": "Contract date", "c": "4 Jan 2027", "d": "C.2.2"}, {"a": "Gate 1 – Plan approved", "b": "Gate", "c": "2 Aug 2027", "d": "Fusion method"}, {"a": "Gate 2 – Design approved", "b": "Gate", "c": "1 Nov 2027", "d": "Fusion method"}, {"a": "Gate 3 – Build and test complete", "b": "Gate", "c": "30 Jun 2028", "d": "Fusion method (compressed 1 month)"}, {"a": "Gate 4 – Go-live (go / no-go)", "b": "Gate", "c": "15 Sep 2028", "d": "Fusion method"}, {"a": "FY2028 year-end close in EBS", "b": "Agency obligation", "c": "31 Oct 2028", "d": "Fiscal calendar"}, {"a": "Cutover and go-live", "b": "Contract date", "c": "1 Oct 2028", "d": "C.2.3"}, {"a": "Base period ends", "b": "Contract date", "c": "31 Dec 2028", "d": "C.2.2"}, {"a": "Gate 5 – EBS shutdown (archive verified)", "b": "Gate", "c": "15 Mar 2029", "d": "Fusion method (not in SOW)"}, {"a": "EBS O&M contract expires", "b": "Contract date", "c": "31 Mar 2029", "d": "C.1.3"}, {"a": "First federal year-end close in Fusion", "b": "Milestone", "c": "15 Nov 2029", "d": "Fusion method 6.5 (Option 1 only)"}]}, {"name": "Vendor deliverables", "h": {"a": "Deliverable", "b": "SOW ref", "c": "Due", "d": "Proposed acceptance"}, "rows": [{"a": "D-01 Project Management Plan", "b": "C.3.1", "c": "3 Feb 2027", "d": "Covers scope, schedule, staffing, quality, risk, communications; consistent with this blueprint"}, {"a": "D-02 Integrated master schedule, monthly updates", "b": "C.3.2", "c": "2027-02-03; monthly", "d": "Logic-linked; meets GAO schedule practices; includes agency obligations"}, {"a": "D-05 Fit-Gap Analysis", "b": "C.4.1", "c": "4 May 2027", "d": "Every requirement dispositioned: standard, configuration, extension or process change"}, {"a": "D-06 Requirements Traceability Matrix aligned to FMCF", "b": "C.4.2", "c": "2027-06-03; each phase", "d": "Each requirement traced to design, test and acceptance; FMCF IDs present"}, {"a": "D-07 Configuration design documents per module", "b": "C.4.3", "c": "2 Aug 2027", "d": "Signed by process owners"}, {"a": "D-08 Data Conversion Plan", "b": "C.6.1", "c": "3 Jul 2027", "d": "Objects, cleansing, mapping, mocks, reconciliation and sign-off owners defined"}, {"a": "D-10 Reconciliation reports per mock", "b": "C.6.3", "c": "Each mock", "d": "Data, report and form tie-outs; differences explained"}, {"a": "D-09 Test and Evaluation Plan", "b": "C.7.1", "c": "1 Sep 2027", "d": "Test levels with entry and exit criteria, including 508, security and performance"}]}];
+      const cur = Math.min(s.w ?? 0, L.length - 1);
+      V.wTabs = L.map((x, i) => { const on = i === cur; return Object.assign({}, x, { go: () => this.setState({ w: i }), sel: on ? 'true' : 'false',
+        bg: on ? navy : '#FFFFFF', border: on ? navy : '#DDE4EC', color: on ? '#FFFFFF' : '#1B2430', sub: on ? '#D5E0EC' : '#4A5868', gold: on ? '#F6C760' : '#8A4B00' }); });
+      V.w = L[cur];
+    }
+
+    return V;
+  }
+}
+
+const comp = new Component({});
+const app = document.getElementById('app');
+const tpl = document.getElementById('tpl');
+const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
+function look(scope, path) { if (path === 'true') return true; if (path === 'false') return false; return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope); }
+function fill(str, scope) { return str.replace(HOLE, (m, p) => { const v = look(scope, p); return v == null ? '' : String(v); }); }
+function key(attr) { return (attr || '').replace(/[{}\s]/g, ''); }
+function proc(node, scope) {
+  if (node.nodeType === 3) { if (node.nodeValue.indexOf('{{') >= 0) node.nodeValue = fill(node.nodeValue, scope); return; }
+  if (node.nodeType !== 1) return;
+  if (node.tagName === 'SC-FOR') {
+    const list = look(scope, key(node.getAttribute('list'))) || [];
+    const as = node.getAttribute('as'); const frag = document.createDocumentFragment();
+    list.forEach((item) => { const s = Object.assign({}, scope); s[as] = item;
+      Array.from(node.childNodes).forEach((c) => { const k = c.cloneNode(true); frag.appendChild(k); proc(k, s); }); });
+    node.replaceWith(frag); return;
+  }
+  if (node.tagName === 'SC-IF') {
+    const v = look(scope, key(node.getAttribute('value')));
+    const frag = document.createDocumentFragment();
+    if (v) Array.from(node.childNodes).forEach((c) => { const k = c.cloneNode(true); frag.appendChild(k); proc(k, scope); });
+    node.replaceWith(frag); return;
+  }
+  Array.from(node.attributes).forEach((a) => {
+    if (a.name === 'onclick') { const fn = look(scope, key(a.value)); node.removeAttribute('onclick'); if (typeof fn === 'function') node.addEventListener('click', fn); }
+    else if (a.value.indexOf('{{') >= 0) a.value = fill(a.value, scope);
+  });
+  Array.from(node.childNodes).forEach((c) => proc(c, scope));
+}
+function render() {
+  const all = Array.from(app.querySelectorAll('button')); const idx = all.indexOf(document.activeElement);
+  const frag = tpl.content.cloneNode(true);
+  const vals = comp.renderVals();
+  Array.from(frag.childNodes).forEach((c) => proc(c, vals));
+  app.replaceChildren(frag);
+  if (idx >= 0) { const b = app.querySelectorAll('button')[idx]; if (b) b.focus({ preventScroll: true }); }
+}
+render();
+
+</script>
+</body>
+</html>
