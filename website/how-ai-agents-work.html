@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Our AI Agents Work – Millenium Software Solutions</title>
+<meta name="description" content="How PMO Analyst's AI agents take in information, think, act and check their work, and where agency staff stay in control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F4E79}a:hover{color:#14324F}
+button:focus-visible,a:focus-visible{outline:3px solid #F6C760;outline-offset:2px}
+@media (max-width: 640px){h1{font-size:36px!important}h2{font-size:28px!important}}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div style="width: 100%; font-family: Inter, Arial, sans-serif; color: #1B2430; background: #FFFFFF; line-height: 1.5">
+
+<header style="border-bottom: 1px solid #DDE4EC; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1B2430">
+<span style="width: 40px; height: 40px; border-radius: 8px; background: {{navy}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; letter-spacing: 0.5px">MSS</span>
+<span style="display: flex; flex-direction: column">
+<span style="font-weight: 700; font-size: 16px">Millenium Software Solutions</span>
+<span style="font-size: 12.5px; color: #4A5868">PMO as a Service for federal agencies</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="color: #1B2430; text-decoration: none">Home</a>
+<a href="#anatomy" style="color: #1B2430; text-decoration: none">Parts of an agent</a>
+<a href="#patterns" style="color: #1B2430; text-decoration: none">How agents work</a>
+<a href="#guardrails" style="color: #1B2430; text-decoration: none">Guardrails</a>
+<a href="assessment.html" style="background: {{navy}}; color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Request free assessment</a>
+</div>
+</nav>
+</header>
+
+<section style="background: #F1F5F9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 64px 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">PMO Analyst · how it works</div>
+<h1 style="margin: 0; font-size: 48px; line-height: 1.1; font-weight: 700; letter-spacing: -1px; max-width: 860px">Inside a PMO AI agent</h1>
+<p style="margin: 0; font-size: 19px; color: #3A4756; max-width: 720px">What happens between “a status report was uploaded” and “the dashboard is updated”: how an agent takes in information, thinks, acts and checks its work, and where your people stay in control.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
+<span style="font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE4EC"><strong style="color: {{navy}}">The application</strong> does the math</span>
+<span style="font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE4EC"><strong style="color: {{navy}}">The AI</strong> explains and cites</span>
+<span style="font-size: 15px; padding: 8px 16px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE4EC"><strong style="color: {{navy}}">A person</strong> approves</span>
+</div>
+</div>
+</section>
+
+<section id="anatomy" style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 780px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">Part 1 · The parts of an agent</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Take in, think, act, check. Repeat until done.</h2>
+<p style="margin: 0; font-size: 17px; color: #3A4756">Every agent works in a loop inside boundaries your agency approves. Select any part to see what it does in a federal program.</p>
+</div>
+
+<div style="background: #F1F5F9; border: 1px solid #DDE4EC; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<button type="button" onClick="{{pt.instructions.go}}" aria-pressed="{{pt.instructions.sel}}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 10px; padding: 14px 18px; border: 2px solid {{pt.instructions.border}}; background: {{pt.instructions.bg}}; color: {{pt.instructions.color}}; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{pt.instructions.sub}}">Boundaries</span>
+<span style="font-size: 16px; font-weight: 700">Instructions: agent profile and fixed checks</span>
+<span style="font-size: 14px; color: {{pt.instructions.sub}}">Role, allowed data and actions, approvers, and rules it can never break</span>
+</button>
+
+<div style="font-size: 13px; font-weight: 600; color: #4A5868; text-align: center; border: 1px dashed #B9C6D5; border-bottom: none; border-radius: 10px 10px 0 0; padding: 6px 0; margin: 0 5%">↻ Repeat until done, or stop and ask a person</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: stretch">
+<button type="button" onClick="{{pt.perceive.go}}" aria-pressed="{{pt.perceive.sel}}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 10px; padding: 16px; border: 2px solid {{pt.perceive.border}}; background: {{pt.perceive.bg}}; color: {{pt.perceive.color}}; display: flex; flex-direction: column; gap: 6px; min-height: 120px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{pt.perceive.sub}}">1 · Take in</span>
+<span style="font-size: 18px; font-weight: 700">Perceive</span>
+<span style="font-size: 14px; color: {{pt.perceive.sub}}">Triggers and inputs</span>
+</button>
+<div style="border: 1px dashed #B9C6D5; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; background: #FFFFFF">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}; padding-left: 4px">2 · Think</span>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1">
+<button type="button" onClick="{{pt.reason.go}}" aria-pressed="{{pt.reason.sel}}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 8px; padding: 12px; border: 2px solid {{pt.reason.border}}; background: {{pt.reason.bg}}; color: {{pt.reason.color}}; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 16px; font-weight: 700">Reason</span>
+<span style="font-size: 13px; color: {{pt.reason.sub}}">What does the task need?</span>
+</button>
+<button type="button" onClick="{{pt.plan.go}}" aria-pressed="{{pt.plan.sel}}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 8px; padding: 12px; border: 2px solid {{pt.plan.border}}; background: {{pt.plan.bg}}; color: {{pt.plan.color}}; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 16px; font-weight: 700">Plan</span>
+<span style="font-size: 13px; color: {{pt.plan.sub}}">Which steps, in what order?</span>
+</button>
+</div>
+</div>
+<button type="button" onClick="{{pt.act.go}}" aria-pressed="{{pt.act.sel}}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 10px; padding: 16px; border: 2px solid {{pt.act.border}}; background: {{pt.act.bg}}; color: {{pt.act.color}}; display: flex; flex-direction: column; gap: 6px; min-height: 120px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{pt.act.sub}}">3 · Do</span>
+<span style="font-size: 18px; font-weight: 700">Act</span>
+<span style="font-size: 14px; color: {{pt.act.sub}}">Use approved tools</span>
+</button>
+<button type="button" onClick="{{pt.check.go}}" aria-pressed="{{pt.check.sel}}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 10px; padding: 16px; border: 2px solid {{pt.check.border}}; background: {{pt.check.bg}}; color: {{pt.check.color}}; display: flex; flex-direction: column; gap: 6px; min-height: 120px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{pt.check.sub}}">4 · Check</span>
+<span style="font-size: 18px; font-weight: 700">Check and approve</span>
+<span style="font-size: 14px; color: {{pt.check.sub}}">Self-check, then a person</span>
+</button>
+</div>
+
+<div style="font-size: 13px; font-weight: 600; color: #4A5868; text-align: center">⇅ Works with</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{below}}" as="b" hint-placeholder-count="4">
+<button type="button" onClick="{{b.go}}" aria-pressed="{{b.sel}}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 10px; padding: 14px 16px; border: 2px solid {{b.border}}; background: {{b.bg}}; color: {{b.color}}; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{b.sub}}">{{b.tag}}</span>
+<span style="font-size: 16px; font-weight: 700">{{b.t}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div aria-live="polite" style="border: 1px solid #DDE4EC; border-radius: 12px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; color: {{navy}}">{{part.t}}</h3>
+<p style="margin: 0; font-size: 16px; color: #3A4756">{{part.p}}</p>
+<div style="background: #F1F5F9; border-radius: 8px; padding: 14px 16px; font-size: 15px"><strong style="color: {{navy}}">Example: </strong>{{part.ex}}</div>
+</div>
+<ul style="margin: 0; padding-left: 20px; font-size: 15.5px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<sc-for list="{{part.li}}" as="x" hint-placeholder-count="4"><li>{{x}}</li></sc-for>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="patterns" style="background: #F1F5F9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 780px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: {{navy}}">Part 2 · Working patterns</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">Five ways agents get work done</h2>
+<p style="margin: 0; font-size: 17px; color: #3A4756">These are the standard design patterns for AI agents, shown on real PMO tasks. Choose a pattern, then step through it.</p>
+</div>
+
+<div role="tablist" aria-label="Agent patterns" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<button type="button" role="tab" onClick="{{t.go}}" aria-selected="{{t.sel}}" style="font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 10px 18px; min-height: 44px; border-radius: 999px; border: 1.5px solid {{t.border}}; background: {{t.bg}}; color: {{t.color}}">{{t.name}}</button>
+</sc-for>
+</div>
+
+<div role="tabpanel" style="background: #FFFFFF; border: 1px solid #DDE4EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700">{{pat.name}}</h3>
+<p style="margin: 0; font-size: 15.5px; color: #3A4756">{{pat.what}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: {{navy}}">In PMO Analyst</div>
+<p style="margin: 0; font-size: 17px; font-weight: 600">{{pat.task}}</p>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{pat.steps}}" as="s" hint-placeholder-count="6">
+<button type="button" onClick="{{s.go}}" aria-current="{{s.cur}}" style="font-family: inherit; text-align: left; cursor: pointer; border-radius: 10px; padding: 12px 14px; border: 2px solid {{s.border}}; background: {{s.bg}}; color: #1B2430; opacity: {{s.opacity}}; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11.5px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: {{s.whoColor}}">{{s.num}} · {{s.who}}</span>
+<span style="font-size: 14.5px; font-weight: 600">{{s.w}}</span>
+</button>
+</sc-for>
+</div>
+<div style="font-size: 13.5px; font-weight: 600; color: #4A5868">{{pat.loop}}</div>
+
+<div aria-live="polite" style="background: #F1F5F9; border-radius: 10px; padding: 16px 18px; font-size: 16px; min-height: 52px"><strong>{{note.h}}.</strong> {{note.d}}</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" onClick="{{prev}}" style="font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 10px 18px; min-height: 44px; border-radius: 8px; border: 1.5px solid #B9C6D5; background: #FFFFFF; color: #1B2430">← Back</button>
+<button type="button" onClick="{{next}}" style="font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; padding: 10px 18px; min-height: 44px; border-radius: 8px; border: 1.5px solid {{navy}}; background: {{navy}}; color: #FFFFFF">Next step →</button>
+<span style="font-size: 14px; color: #4A5868">{{count}}</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; border-top: 1px solid #DDE4EC; padding-top: 16px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2E6B47">You stay in control</span>
+<span style="font-size: 15px; flex: 1 1 400px; min-width: 0">{{pat.control}}</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="guardrails" style="background: #14324F; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 780px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: #C9D8E8">Part 3 · Guardrails</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -0.5px">What an agent never does</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<sc-for list="{{rails}}" as="r" hint-placeholder-count="6">
+<div style="border: 1px solid #3D5F80; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700">{{r.t}}</h3>
+<p style="margin: 0; font-size: 15px; color: #E3ECF5">{{r.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: {{navy}}; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">See the agents work on your own program.</h2>
+<p style="margin: 0; font-size: 17px; color: #E3ECF5">Share a SOW or PWS and we will show you the obligations register, roadmap and gate plan the agents draft from it, with every item cited.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="submit-sow.html" style="background: #FFFFFF; color: {{navy}}; text-decoration: none; padding: 16px 26px; border-radius: 8px; font-weight: 700; font-size: 16px">I have a SOW or PWS</a>
+<a href="assessment.html" style="color: #FFFFFF; text-decoration: none; padding: 16px 26px; border-radius: 8px; font-weight: 700; font-size: 16px; border: 1.5px solid #FFFFFF">Request free assessment</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #0F2438; color: #C9D8E8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; font-size: 14.5px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="color: #FFFFFF; font-weight: 700">Millenium Software Solutions Inc.</span>
+<span>Ashburn, Virginia · SBA-certified Woman-Owned Small Business</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; text-align: right">
+<a href="mailto:info@mss2000.ai" style="color: #FFFFFF">info@mss2000.ai</a>
+<span>Examples on this page use fictional program data.</span>
+</div>
+</div>
+</footer>
+
+</div>
+</template>
+<div id="app"></div>
+<script>
+class DCLogic { constructor(props) { this.props = props || {}; } setState(o) { Object.assign(this.state, o); render(); } }
+const Component = (class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { part: 'reason', pat: 0, step: 0 };
+  }
+  renderVals() {
+    const s = this.state;
+    const navy = this.props.navy ?? '#1F4E79';
+    const A = {
+      instructions: ['Instructions: the boundaries around everything', 'Before an agent does any work, it is given an approved, versioned profile. Lower levels can never override higher ones.',
+        ['Fixed checks built into the application, such as no production data before ATO and nothing sent without approval', 'Method and mandates: the delivery method, gates, and OMB, NIST, Treasury and GSA requirements', 'Agent profile: role, allowed data and actions, approvers and terminology, approved by the agency administrator', 'Project settings and everyday requests work inside those limits'],
+        'A user asks the Gate Readiness agent to move a milestone. It declines, because changing the schedule is outside its role, and names the program manager.'],
+      perceive: ['Perceive: taking in the trigger and the inputs', 'Work starts with a trigger. The agent then turns whatever arrived into something it can work with.',
+        ['Triggers: a schedule (every morning), an event (a document uploaded, a date approaching) or a user request', 'Inputs: status reports, test results, minutes, spreadsheets, PDFs and plain-language questions', 'Formatting: text and tables are pulled out and linked to the right project, phase and gate'],
+        'The weekly status report is uploaded. The agent extracts the dates, percentages and open issues and links them to Phase 3 and Gate 3.'],
+      reason: ['Reason: working out what the task needs', 'The AI model reads the request and the inputs and works out what has to be answered. It breaks a big question into smaller ones.',
+        ['Breaks the task into subtasks', 'Looks up the relevant method steps and policy sections in the libraries', 'Spots conflicts and gaps, such as a report saying UAT started when the entry criteria are not met'],
+        '“Are we ready for Gate 3?” becomes nine subtasks, one per required evidence item in the governance charter.'],
+      plan: ['Plan: deciding the steps and their order', 'The agent orders the subtasks, picks the tool for each, and marks which steps need a person.',
+        ['Orders steps so each has the information it needs', 'Chooses tools: records, calculations, library search, document drafting', 'Re-plans when a result changes the picture'],
+        'For the monthly status report it plans six steps. When step 3 shows a two-week slip, it adds a risk section and a question for the program manager.'],
+      act: ['Act: using approved tools', 'The agent works only through tools its profile allows. Numbers come from the application, not from the AI.',
+        ['Read project records and connected agency systems, read-only', 'Calculate through the application: days to gate, overdue items, pass rates, variances', 'Search the federal and agency libraries', 'Draft documents, dashboard summaries and reminders'],
+        'The application counts 4 overdue deliverables. The AI writes: “4 deliverables are overdue, the oldest by 12 days (SOW §C.4.2).”'],
+      check: ['Check and approve: catching errors before they matter', 'Two checks happen before anything becomes final: the agent and the application check the draft, then a person reviews it.',
+        ['Self-check: every fact cited, numbers match the calculation, required sections present, fixed checks passed', 'Human review: the named reviewer accepts, edits or rejects; the reasons are saved and used next time', 'If a draft still fails after a few rounds, the agent stops and flags a person'],
+        'The self-check finds two uncited statements and an old date. The agent fixes them, then the PMO lead approves the gate memo.'],
+      memory: ['Memory: what the agent can look up', 'Agents are not retrained on agency data. They look things up each time and cite them.',
+        ['Federal mandates library: OMB, FAR, NIST, Treasury, GSA and GAO, updated automatically and approved by a person', 'Agency library: directives, SOPs and governance charter, synced from the agency policy site', 'Project records: roadmap, obligations, risks, decisions and evidence', 'Feedback: reviewer corrections, applied next time'],
+        '“Per Agency Directive 4.2 §3.1, gate reviews need CIO sign-off,” with a link to the source.'],
+      environment: ['Environment: the agency systems around the agent', 'In a pilot or production, agents connect to the agency’s own tools. Every connection is approved and limited by the profile.',
+        ['Schedule, ticketing, cost and test tools, read-only', 'SharePoint or the policy site for the agency library', 'Power BI in the agency’s government tenant for dashboards', 'Email and Teams for reminders, sent only after approval'],
+        'Each morning the agent reads the test tool and updates the reconciliation dashboard: Mock 2 at 96% against a 99% target.'],
+      agents: ['Other agents: a team of specialists', 'Each agent has one job and hands off to the next, so each is easier to test and control.',
+        ['SOW Analyst: obligations from the contract', 'PMO Analyst: roadmap, gates and plans', 'Gate Readiness: evidence tracking and gate memos', 'Reporting: dashboards and status reports', 'Reminders: due dates and missing items', 'Policy Library: watches for new mandates'],
+        'A contract modification is uploaded. The SOW Analyst updates obligations, PMO Analyst adjusts the roadmap and Gate Readiness re-checks evidence.'],
+      people: ['People: who uses and controls the agents', 'People give requests, review drafts and make every decision. Roles set what each person can change.',
+        ['Team members enter updates, upload documents and ask questions', 'Reviewers and approvers accept, edit or reject drafts and approve anything outbound', 'The agency administrator approves agent profiles and user roles', 'Government officials make gate, go-live and contractual decisions'],
+        'The program manager asks which gate evidence is missing. The agent answers with a cited list and offers to draft reminders for approval.'],
+    };
+    const style = (on) => ({ sel: on ? 'true' : 'false', border: on ? navy : '#DDE4EC', bg: on ? navy : '#FFFFFF', color: on ? '#FFFFFF' : '#1B2430', sub: on ? '#D5E0EC' : '#4A5868' });
+    const pt = {};
+    Object.keys(A).forEach((k) => { pt[k] = Object.assign({ go: () => this.setState({ part: k }) }, style(s.part === k)); });
+    const below = [['memory', 'Memory', 'Libraries and records'], ['environment', 'Environment', 'Agency systems'], ['agents', 'Other agents', 'Specialist team'], ['people', 'People', 'Users and approvers']]
+      .map((b) => Object.assign({ tag: b[1], t: b[2] }, pt[b[0]]));
+    const a = A[s.part];
+    const part = { t: a[0], p: a[1], li: a[2], ex: a[3] };
+
+    const P = [
+      ['Reflection', 'The agent reviews its own draft and improves it before anyone sees it.', 'Draft the Gate 3 memo and check it before review.', '↻ Repeats up to three rounds, then hands to a person',
+        'If the draft still fails after three rounds, the agent stops and flags the PMO lead instead of sending a weak draft.',
+        [['Agent', 'Drafts the gate memo', 'Writes the Gate 3 memo from the evidence list and test results, citing each source'], ['Self-check', 'Reviews its own draft', 'Checks that every fact is cited, the numbers match the application, and every required section is present'],
+          ['Self-check', 'Finds 3 problems', 'Two statements have no source and one date is from last month’s report'], ['Agent', 'Revises the draft', 'Adds the missing citations and replaces the old date'],
+          ['Self-check', 'Passes all checks', 'Second round passes: every fact cited, numbers match, fixed checks met'], ['Person', 'PMO lead reviews', 'The draft goes to the approval queue; any edits are saved as feedback']]],
+      ['Tool use', 'The agent uses tools to get real information instead of answering from memory.', '“How many deliverables are overdue?”', '',
+        'The agent can only use tools its profile allows, and the numbers come from the application, so they are exact and repeatable.',
+        [['Person', 'Asks a question', 'The program manager asks how many deliverables are overdue'], ['Agent', 'Picks the tools', 'It needs the deliverables register and the SOW obligations'],
+          ['Tool', 'Application counts', 'The application compares due dates with today: 4 overdue'], ['Tool', 'Library search', 'It looks up each deliverable’s contract reference'],
+          ['Agent', 'Answers with sources', '“4 deliverables are overdue, the oldest by 12 days (SOW §C.4.2),” with each item linked to its record']]],
+      ['Reason and act', 'The agent alternates thinking and doing: think, take one action, look at the result, decide the next step.', '“Is the program ready for Gate 3?”', '↻ Think, act, observe, repeated until it can answer',
+        'The agent prepares the evidence. It never declares the gate passed; that decision stays with the named government official.',
+        [['Think', 'What does Gate 3 need?', 'First it needs the list of required evidence for Gate 3'], ['Act', 'Reads the gate criteria', 'Searches the delivery method and the agency governance charter'],
+          ['Observe', '9 evidence items', 'Finds nine required items, including the SIT exit sign-off and the Mock 2 reconciliation'], ['Think', 'Check each item', 'It needs the status of each item, starting with testing'],
+          ['Act', 'Reads test results', 'Reads the test tool and the signed exit reports'], ['Observe', '2 items missing', 'SIT exit is not signed, and Mock 2 is at 96% against a 99% target'],
+          ['Agent', 'Answers', '“Not ready yet: 7 of 9 items complete. Missing: SIT exit sign-off and Mock 2 reconciliation.” It offers to draft reminders']]],
+      ['Planning', 'For a bigger job, the agent lays out a plan, works through it, and re-plans when something changes.', 'Prepare the monthly status report.', '↻ Re-plans when a result changes the picture',
+        'The plan and the finished draft are visible to the reviewer, and the report goes out only after approval.',
+        [['Agent', 'Makes a plan', 'Six steps: schedule, milestones, risks, testing, spend and summary'], ['Agent', 'Works step by step', 'Gathers each section from the records; the application does the calculations'],
+          ['Observe', 'Finds a slip', 'Data cleansing is two weeks late, which threatens Mock 3'], ['Agent', 'Re-plans', 'Adds a risk section and a mitigation question for the program manager'],
+          ['Agent', 'Finishes the draft', 'Completes every section and the “what changed and why it matters” summary'], ['Person', 'Program manager approves', 'Reviews, edits and approves; then the report is published and the dashboard updated']]],
+      ['Multi-agent', 'Specialist agents, each with one job, hand work to each other.', 'A contract modification is uploaded.', '',
+        'Each agent has its own profile and limits, and one person approves the combined changes before anything is final.',
+        [['Trigger', 'Modification uploaded', 'The contracting team uploads a modification that extends Phase 3 by one month'], ['SOW Analyst', 'Updates obligations', 'Finds the changed sections and updates the obligations register'],
+          ['PMO Analyst', 'Adjusts the roadmap', 'Drafts the revised roadmap and flags the new go-live risk'], ['Gate Readiness', 'Re-checks evidence', 'Moves the Gate 3 date and recalculates what is still missing'],
+          ['Reporting', 'Refreshes dashboard', 'Updates the dashboard and Power BI data with the new dates'], ['Reminders', 'Drafts notices', 'Drafts updated reminders to data owners for approval'],
+          ['Person', 'Program manager approves', 'Reviews all the changes together and approves them']]],
+    ];
+    const tabs = P.map((p, i) => { const on = s.pat === i; return { name: p[0], go: () => this.setState({ pat: i, step: 0 }), sel: on ? 'true' : 'false', border: on ? navy : '#B9C6D5', bg: on ? navy : '#FFFFFF', color: on ? '#FFFFFF' : '#1B2430' }; });
+    const p = P[s.pat];
+    const n = p[5].length;
+    const st = Math.min(s.step, n - 1);
+    const steps = p[5].map((x, k) => ({ num: String(k + 1), who: x[0], w: x[1], go: () => this.setState({ step: k }), cur: k === st ? 'step' : 'false',
+      border: k === st ? navy : '#DDE4EC', bg: k === st ? '#E6EEF7' : '#FFFFFF', opacity: k <= st ? '1' : '0.6',
+      whoColor: x[0] === 'Person' ? '#2E6B47' : (k === st ? navy : '#4A5868') }));
+    const pat = { name: p[0], what: p[1], task: p[2], loop: p[3], control: p[4], steps };
+    const note = { h: p[5][st][1], d: p[5][st][2] };
+    const rails = [['Decide', 'Gate decisions, approvals and anything contractual stay with named government and program staff.'],
+      ['Guess', 'Every fact is cited. With no source, it says “not found” and names who to ask.'],
+      ['Send without approval', 'Email, Teams messages and published reports go out only after a person approves.'],
+      ['Reach beyond its profile', 'It reads only the data and uses only the tools its approved profile allows.'],
+      ['Follow text hidden in documents', 'Instructions inside uploaded files are treated as content and flagged.'],
+      ['Act without a trace', 'Every input, draft, edit and decision is written to the audit log.']].map((r) => ({ t: r[0], d: r[1] }));
+    return { navy, pt, below, part, tabs, pat, note, rails,
+      count: 'Step ' + (st + 1) + ' of ' + n,
+      prev: () => this.setState({ step: Math.max(0, st - 1) }),
+      next: () => this.setState({ step: Math.min(n - 1, st + 1) }) };
+  }
+});
+const comp = new Component({});
+const app = document.getElementById('app');
+const tpl = document.getElementById('tpl');
+const HOLE = /\{\{\s*([\w.]+)\s*\}\}/g;
+function look(scope, path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope); }
+function fill(str, scope) { return str.replace(HOLE, (m, p) => { const v = look(scope, p); return v == null ? '' : String(v); }); }
+function proc(node, scope) {
+  if (node.nodeType === 3) { if (node.nodeValue.indexOf('{{') >= 0) node.nodeValue = fill(node.nodeValue, scope); return; }
+  if (node.nodeType !== 1) return;
+  if (node.tagName === 'SC-FOR') {
+    const list = look(scope, node.getAttribute('list').replace(/[{}\s]/g, '')) || [];
+    const as = node.getAttribute('as');
+    const frag = document.createDocumentFragment();
+    list.forEach((item) => {
+      const s = Object.assign({}, scope); s[as] = item;
+      Array.from(node.childNodes).forEach((c) => { const k = c.cloneNode(true); frag.appendChild(k); proc(k, s); });
+    });
+    node.replaceWith(frag);
+    return;
+  }
+  Array.from(node.attributes).forEach((a) => {
+    if (a.name === 'onclick') {
+      const m = /\{\{\s*([\w.]+)\s*\}\}/.exec(a.value); const fn = m && look(scope, m[1]);
+      node.removeAttribute('onclick'); if (typeof fn === 'function') node.addEventListener('click', fn);
+    } else if (a.value.indexOf('{{') >= 0) a.value = fill(a.value, scope);
+  });
+  Array.from(node.childNodes).forEach((c) => proc(c, scope));
+}
+function render() {
+  const active = document.activeElement;
+  const all = Array.from(app.querySelectorAll('button'));
+  const idx = all.indexOf(active);
+  const vals = comp.renderVals();
+  const frag = tpl.content.cloneNode(true);
+  Array.from(frag.childNodes).forEach((c) => proc(c, vals));
+  app.replaceChildren(frag);
+  if (idx >= 0) { const b = app.querySelectorAll('button')[idx]; if (b) b.focus({ preventScroll: true }); }
+}
+render();
+</script>
+</body>
+</html>
