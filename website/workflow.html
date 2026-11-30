@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End-to-End Roadmap – Verity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1F4E79}a:hover{color:#14324F}
+details[open] .abbr-plus{transform:rotate(45deg)}summary::-webkit-details-marker{display:none}
+</style>
+<style>button:focus-visible,a:focus-visible{outline:3px solid #F6C760;outline-offset:2px}@media (max-width:640px){h1{font-size:34px!important}h2{font-size:27px!important}}</style>
+<style>
+/* Layout: swimlane roadmap. Rows = who does the work, columns = the five post-award phases, gates on a band above. */
+:root {
+  --bg: #F4F6F9; --surface: #FFFFFF; --ink: #18212C; --muted: #566273; --line: #D6DDE6; --soft: #EAEEF3;
+  --pmo: #1F4E79; --ocfo: #2E7A4C; --it: #6A4C9E; --acq: #9A5C0A; --vendor: #0E7479;
+  --gate: #B3261E;
+  --font: Inter, Arial, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+main.rm { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.45; }
+.rm .wrap { padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1680px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0; }
+h1 { font-size: clamp(22px, 3vw, 30px); margin: 0; font-weight: 700; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 75ch; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.legend .lbl { font-size: 12px; color: var(--muted); margin-right: 4px; }
+.chip { --c: var(--muted); display: inline-flex; align-items: center; gap: 6px; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 12%, var(--surface)); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: 500 12.5px var(--font); cursor: pointer; }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.chip[aria-pressed="false"] { opacity: .45; }
+.chip:focus-visible, .card:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hint { font-size: 12.5px; color: var(--muted); margin: 0; }
+.key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+.sw.sel { border: 2px solid var(--ink); }
+.sw.in { border: 2px dashed var(--ink); }
+.sw.out { border: 2px solid var(--ink); background: var(--soft); }
+
+/* grid */
+.scroller { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.grid { display: grid; grid-template-columns: 150px repeat(5, minmax(250px, 1fr)); min-width: 1420px; }
+.cell { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cell:nth-child(6n) { border-right: 0; }
+.phasehead { background: var(--soft); gap: 2px; }
+.phasehead .pn { font: 600 11px var(--mono); color: var(--muted); letter-spacing: .04em; }
+.phasehead .pt { font-weight: 700; font-size: 14px; }
+.phasehead .pd { font-size: 12px; color: var(--muted); }
+.gaterow { background: color-mix(in srgb, var(--gate) 6%, var(--surface)); }
+.gate { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; }
+.gate .dia { flex: 0 0 auto; width: 10px; height: 10px; transform: rotate(45deg); background: var(--gate); margin-top: 4px; }
+.gate b { font-weight: 600; }
+.lanehead { position: sticky; left: 0; z-index: 2; background: var(--surface); border-right: 1px solid var(--line); }
+.lanehead .ln { font-weight: 700; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+.lanehead .ln .dot { width: 12px; height: 12px; border-radius: 3px; background: var(--c); flex: 0 0 auto; }
+.lanehead .ld { font-size: 11.5px; color: var(--muted); }
+.corner { position: sticky; left: 0; z-index: 2; font-size: 11.5px; color: var(--muted); justify-content: flex-end; }
+
+.card { --c: var(--muted); text-align: left; width: 100%; border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); background: color-mix(in srgb, var(--c) 9%, var(--surface)); border-radius: 8px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; color: var(--ink); font: inherit; transition: opacity .15s; }
+.card .top { display: flex; gap: 8px; align-items: baseline; }
+.card .id { font: 600 11.5px var(--mono); color: var(--c); }
+.card .tt { font-weight: 600; font-size: 13px; line-height: 1.3; }
+.io { display: grid; grid-template-columns: 30px 1fr; gap: 2px 6px; font-size: 11.8px; }
+.io dt { font: 600 10.5px var(--mono); color: var(--muted); padding-top: 1px; }
+.io dd { margin: 0; color: var(--ink); }
+.io dd.out { font-weight: 600; }
+.appr { display: inline-flex; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); }
+.appr .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ac); }
+.focus .card { opacity: .28; }
+.focus .card.sel, .focus .card.in, .focus .card.out { opacity: 1; }
+.card.sel { box-shadow: 0 0 0 2px var(--ink); }
+.card.in { outline: 2px dashed var(--ink); outline-offset: 1px; }
+.card.out { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent); }
+.card.hide { display: none; }
+
+/* detail drawer */
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--surface); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.12); z-index: 20; display: flex; flex-direction: column; padding-block: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)); padding-left: 18px; padding-right: max(18px, env(safe-area-inset-right, 0px)); gap: 14px; overflow-y: auto; }
+.drawer .dh { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.drawer h2 { font-size: 18px; margin: 4px 0 0; text-wrap: balance; }
+.drawer .close { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; font: inherit; }
+.drawer section { display: flex; flex-direction: column; gap: 6px; }
+.drawer h3 { font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0; }
+.drawer ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.drawer .link { border: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 2px; padding: 0; cursor: pointer; font: inherit; }
+.drawer .raci { display: flex; flex-wrap: wrap; gap: 6px; }
+.drawer .raci .chip { cursor: default; }
+.drawer .full { color: var(--muted); margin: 0; }
+
+/* phone list */
+.list { display: none; flex-direction: column; gap: 18px; }
+.list .ph { display: flex; flex-direction: column; gap: 8px; }
+.list .ph h2 { font-size: 16px; margin: 0; }
+.list .ph .pd { font-size: 12px; color: var(--muted); margin: 0; }
+@media (max-width: 760px) { .scroller { display: none; } .list { display: flex; } }
+
+footer { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 10px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.abbr { columns: 2 260px; column-gap: 24px; margin-top: 8px; }
+.abbr div { break-inside: avoid; padding: 2px 0; }
+.abbr b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<div style="width: 100%; font-family: Inter, Arial, sans-serif; color: #1B2430; background: #FFFFFF; line-height: 1.5">
+<header style="border-bottom: 1px solid #DDE4EC; background: #FFFFFF">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" aria-label="Millenium Software Solutions – home" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #101114">
+<svg aria-hidden="true" width="34" height="37" viewBox="40 24 140 152"><path d="M44 37 68 28 63 172H44z" fill="#1c2a44"></path><path d="M152 28 176 37V172H157z" fill="#1c2a44"></path><path d="M72 37 110 64 148 37 110 110z" fill="#2f4fd8"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.05">
+<span style="font-weight: 700; font-size: 25px; letter-spacing: -1.2px">millenium</span>
+<span style="font-weight: 500; font-size: 12.5px; color: #4a4f59; margin-top: 3px">Software Solutions</span>
+</span>
+<span aria-hidden="true" style="width: 1px; height: 34px; background: #DDE4EC"></span>
+<span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 17px; font-weight: 700; color: #1F4E79">Verity</span><span style="font-size: 11.5px; font-weight: 500; color: #4A5868">One plan. Ready at go-live.</span></span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; font-size: 14.5px">
+<a href="how-it-works.html" style="color: #1B2430; text-decoration: none; font-weight: 500">How it works</a>
+<a href="tracks.html" style="color: #1B2430; text-decoration: none; font-weight: 500">Modernizations</a>
+<a href="sample.html" style="color: #1B2430; text-decoration: none; font-weight: 500">Sample</a>
+<a href="security.html" style="color: #1B2430; text-decoration: none; font-weight: 500">AI and Security</a>
+<a href="about.html" style="color: #1B2430; text-decoration: none; font-weight: 500">About</a>
+<a href="assessment.html" style="color: #1F4E79; text-decoration: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; border: 1.5px solid #1F4E79">Free assessment</a>
+<a href="submit-sow.html" style="background: #1F4E79; color: #FFFFFF; text-decoration: none; padding: 11px 16px; border-radius: 8px; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Start your intake</a>
+</div>
+</nav>
+</header>
+<main class="rm">
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Available now · Oracle EBS to FM QSMO · after contract award</p>
+    <h1>End-to-end modernization roadmap</h1>
+    <p class="lead">For a move from Oracle E-Business Suite (EBS) R12.2 Federal Financials to a Financial Management Quality Service Management Office (FM QSMO) Marketplace solution. Every task from award to contract closeout, placed by who does the work and the phase it falls in. Each card shows its inputs, its output and who approves it. Select a card to trace where its inputs come from and where its output goes.</p>
+    <div class="legend" id="legend"><span class="lbl">Who does the work (select to filter):</span></div>
+    <div class="key"><span><i class="sw sel"></i>Selected task</span><span><i class="sw in"></i>Supplies an input</span><span><i class="sw out"></i>Uses its output</span></div>
+  </header>
+
+  <div class="scroller"><div class="grid" id="grid" aria-label="Roadmap swimlanes"></div></div>
+  <div class="list" id="list"></div>
+
+  <footer>
+    <p>Source: the Verity FM QSMO playbook (tasks, outputs and Responsible, Accountable, Consulted, Informed (RACI) matrix). Inputs and handoffs are a Verity standard draft; your program team confirms them at kickoff. Gate dates assume go-live on 1 October: T-90 is about 3 July, T-60 about 2 August, T-30 about 1 September.</p>
+    <details><summary>Abbreviations</summary><div class="abbr" id="abbr"></div></details>
+  </footer>
+</div>
+
+<aside class="drawer" id="drawer" hidden aria-live="polite"></aside>
+
+</main>
+<footer style="background: #0F2438; color: #C9D8E8">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; font-size: 14.5px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-weight: 700"><svg aria-hidden="true" width="22" height="24" viewBox="40 24 140 152"><path d="M44 37 68 28 63 172H44z" fill="#FFFFFF"></path><path d="M152 28 176 37V172H157z" fill="#FFFFFF"></path><path d="M72 37 110 64 148 37 110 110z" fill="#6f8bff"></path></svg>Millenium Software Solutions Inc.</span>
+<span style="color: #FFFFFF">Verity · One plan. Ready at go-live.</span>
+<span>Ashburn, Virginia · SBA-certified Woman-Owned Small Business</span>
+<span>UEI PBHZJYJ1M8P2 · CAGE 36LY5</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: flex-start">
+<a href="how-it-works.html" style="color: #FFFFFF">How it works</a>
+<a href="track-fusion.html" style="color: #FFFFFF">Oracle EBS → FM QSMO</a>
+<a href="track-epm.html" style="color: #FFFFFF">Oracle EPM (coming later)</a>
+<a href="track-prism.html" style="color: #FFFFFF">Acquisition systems (Unison PRISM) (coming later)</a>
+<a href="track-generic.html" style="color: #FFFFFF">Federal modernization (any system) (coming later)</a>
+<a href="engage.html" style="color: #FFFFFF">Ways to buy</a>
+<a href="how-ai-agents-work.html" style="color: #FFFFFF">How our AI agents work</a>
+<a href="security.html" style="color: #FFFFFF">Security and Trust</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; text-align: right">
+<a href="mailto:info@mss2000.ai" style="color: #FFFFFF">info@mss2000.ai</a>
+<span>© 2026</span>
+</div>
+</div>
+</footer>
+</div>
+<script>
+const LANES = [
+  { id: "pmo", name: "Agency PMO", desc: "Governance, master schedule, gates, oversight" },
+  { id: "ocfo", name: "OCFO business", desc: "Policy, data, reconciliation, UAT, training" },
+  { id: "it", name: "OCIO & security", desc: "Architecture, ICAM, ISSO, Authorizing Official" },
+  { id: "acq", name: "Acquisition (COR / CO)", desc: "Deliverable acceptance, change control, closeout" },
+  { id: "vendor", name: "Implementation vendor", desc: "Configuration, interfaces, conversion, testing" }
+];
+const PHASES = [
+  { n: "PHASE 1", t: "Mobilization & governance", d: "Days 1–30" },
+  { n: "PHASE 2", t: "Fit-gap, policy & data prep", d: "Months 2–4" },
+  { n: "PHASE 3", t: "Build, integration & compliance", d: "Months 4–9" },
+  { n: "PHASE 4", t: "Testing, UAT & cutover readiness", d: "Months 9–12" },
+  { n: "PHASE 5", t: "Cutover, hypercare & closeout", d: "Go-live 1 Oct onward" }
+];
+const GATES = [
+  [["Gate 1 · Day 30", "Baseline readiness: staff onboarded, sandboxes live, master schedule baselined"]],
+  [["Design tollgate · Month 4", "Signed design documents, chart of accounts and ICDs; zero unapproved custom code"]],
+  [["T-90 · about 3 Jul", "Configuration complete, ICDs signed, no open Sev-1 defects"]],
+  [["T-60 · about 2 Aug", "SIT ≥ 90%, Mock 2 within tolerance, ATO targeted"], ["T-30 · about 1 Sep · hard stop", "Signed ATO, Mock 3 penny-for-penny, Treasury interfaces green"]],
+  [["Go-live · 1 Oct", "Point of no return signed by CFO and CIO"], ["Day 45", "Hypercare exit; opening-balance true-up after legacy year-end close"]]
+];
+const ROLE_LANE = { "PMO Director": "pmo", "PMO Program Manager": "pmo", "OCFO Business Owner": "ocfo", "OCIO": "it", "Authorizing Official": "it", "COR / CO": "acq", "Vendor PM": "vendor" };
+// phase index, lane, id, short title, full task, inputs [text, from-id?], output, approver (A), responsible (R), cadence
+const T = [
+  [0,"pmo","1.1","Governance charter & Executive Steering Committee","Establish the joint Executive Steering Committee (ESC), working groups and escalation charter.",[["Awarded contract and SOW"],["Agency governance policies"],["Executive sponsor designation (CFO, CIO)"]],"Governance Charter & ESC Roster","PMO Director",["PMO PM"],"One-time, Day 10"],
+  [0,"pmo","1.2","Onboarding & PIV tracking","Track vendor background clearances, PIV/CAC badge issuance and sandbox access.",[["Key personnel and LCATs (contract)"],["Clearance and PIV packages from the vendor"],["Agency personnel security procedures"]],"Onboarding & PIV Clearance Tracker","PMO Program Manager",["PMO Control/Scheduler","Vendor PM"],"Weekly"],
+  [0,"pmo","1.3","Unified master schedule (IMS)","Assemble and baseline the unified master roadmap, merging vendor, OCFO, ISSO and feeder system schedules.",[["Vendor technical IMS","1.5"],["Governance charter","1.1"],["OCFO fiscal calendar and freeze windows"],["ISSO ATO review durations; feeder test windows"]],"Unified Integrated Master Schedule","PMO Director",["PMO PM","PMO Control/Scheduler"],"Baseline Day 30; weekly"],
+  [0,"pmo","1.4","CPIC, FITARA & TBM cost baseline","Lock CPIC, FITARA and TBM financial baselines aligned to the OMB Exhibit 300.",[["Approved business case (Exhibit 300)"],["Contract value and funding"],["Internal staff cost estimates"]],"Exhibit 300 / TBM Cost Baseline","PMO Director",["PMO Control/Scheduler"],"Baseline Day 30; monthly"],
+  [0,"vendor","1.5","Project management plan & vendor IMS","Deliver the contractual Project Management Plan, Risk Plan, QA Plan and technical IMS.",[["Awarded contract and SOW"],["Vendor proposal and method"],["Governance charter","1.1"]],"PMP, QA Plan & Vendor Technical IMS","COR / CO",["Vendor PM","Vendor tech/functional"],"Baseline Day 20; weekly"],
+  [0,"vendor","1.6","Project environments","Provision Dev, Test, UAT and Training environments inside the QSMO FedRAMP cloud boundary.",[["QSMO provider FedRAMP environment"],["Access approvals","1.2"]],"Environment Readiness Certificate","Vendor PM",["Vendor tech/functional"],"One-time, Day 25"],
+  [0,"ocfo","1.7","SME allocation & FIBF policy memo","Allocate dedicated OCFO and budget SMEs (25–50% protected capacity) and issue the FIBF policy mandate.",[["Governance charter","1.1"],["FIBF / FMCF standards"],["OCFO staffing roster"]],"SME Allocation Charter & Policy Memo","OCFO Business Owner",["OCFO SMEs"],"One-time, Day 15"],
+  [0,"ocfo","1.8","As-Is process & report inventory","Compile baseline As-Is accounting workflows, custom report inventory and statutory rules.",[["Legacy EBS configuration, reports and extensions"],["Agency accounting policies and SOPs"],["Treasury and statutory reporting rules"]],"As-Is Process & Reporting Inventory","OCFO Business Owner",["OCFO SMEs"],"One-time, Day 30"],
+
+  [1,"pmo","2.1","Adopt, not adapt: deviation log","Enforce Treasury FIBF 'Adopt, Not Adapt' scope discipline and log any customization requests.",[["FIBF policy memo","1.7"],["As-Is inventory","1.8"],["Fit-gap findings","2.2"]],"FIBF Fit-Gap & Deviation Log","PMO Director",["PMO PM","OCFO Business Owner"],"Bi-weekly"],
+  [1,"vendor","2.2","Fit-gap workshops & design documents","Facilitate fit-gap workshops and author Functional and Technical Design Documents (FDD/TDD).",[["As-Is inventory","1.8"],["Project environments","1.6"],["QSMO standard processes; FIBF / FMCF"]],"Approved FDD / TDD & RICEFW Log","OCFO Business Owner",["Vendor tech/functional"],"Gate review, Month 4"],
+  [1,"ocfo","2.3","USSGL chart of accounts & policy decisions","Approve the new USSGL chart of accounts, fund structures, cost centers and approval workflows.",[["Legacy chart of accounts","1.8"],["USSGL and Treasury requirements"],["Fit-gap design","2.2"]],"Signed USSGL & Policy Decision Log","OCFO Business Owner",["OCFO SMEs"],"Weekly"],
+  [1,"vendor","2.4","Interface control documents","Co-author Interface Control Documents (ICDs) with OCIO and all feeder system owners.",[["Feeder system inventory","1.8"],["Design documents","2.2"],["OCIO interface standards"]],"Signed Interface Control Documents","PMO Program Manager",["PMO Control/Scheduler","OCIO","Vendor tech/functional"],"Gate review, Month 4"],
+  [1,"ocfo","2.5","Legacy data cleansing & crosswalks","Cleanse legacy data (close stale obligations, archive inactive vendors) and validate crosswalks.",[["Legacy EBS data"],["Chart of accounts crosswalk","2.3"],["Conversion object list","2.2"]],"Cleansed Legacy Data & Crosswalk Sign-Off","OCFO Business Owner",["OCFO SMEs","Vendor tech/functional"],"Bi-weekly"],
+  [1,"it","2.6","Architecture & ICAM approval","Facilitate CIO Enterprise Architecture and ICAM / TIC 3.0 approvals and align the QSMO patch calendar.",[["Solution design","2.2"],["Agency EA, TIC 3.0 and ICAM standards"],["QSMO release calendar"]],"EA Approval & QSMO Upgrade Calendar","OCIO",["Vendor tech/functional"],"Gate; quarterly"],
+
+  [2,"vendor","3.1","Configure QSMO modules","Configure core QSMO financial modules, workflows and federal statements (SF-133, GTAS).",[["Approved design documents","2.2"],["Signed chart of accounts","2.3"],["Deviation log","2.1"]],"Configured Sprint Builds & Demo Logs","Vendor PM",["Vendor tech/functional"],"Bi-weekly sprints"],
+  [2,"pmo","3.2","Interface & dependency board","Chair the weekly cross-functional scrum of scrums across 10–20 feeder systems and Treasury interfaces.",[["Signed ICDs","2.4"],["Master schedule","1.3"],["Vendor sprint status","3.1"]],"Master Interface & Dependency Log","PMO Program Manager",["PMO Control/Scheduler","OCIO","Vendor PM"],"Weekly"],
+  [2,"vendor","3.3","Feeder & Treasury interfaces","Build feeder APIs / SFTP jobs and Treasury interfaces (G-Invoicing, IPAC, GTAS, PAM, DATA Act).",[["Signed ICDs","2.4"],["Architecture & ICAM approval","2.6"],["Treasury interface specifications"]],"Unit-Tested Interface Modules","Vendor PM",["Vendor tech/functional"],"Bi-weekly"],
+  [2,"vendor","3.4","Conversion scripts & Mocks 1–2","Build ETL migration scripts and execute Mock Conversions 1 and 2.",[["Cleansed data and crosswalks","2.5"],["Configured builds","3.1"]],"Mock 1 & 2 Load & Error Reports","Vendor PM",["Vendor tech/functional"],"Per mock"],
+  [2,"ocfo","3.5","Reconcile Mocks 1–2","Reconcile Mock 1 and 2 trial balances and open obligations against legacy reports.",[["Mock load reports","3.4"],["Legacy trial balance and reports"],["OCFO dollar tolerance per fund"]],"Mock 1 & 2 Reconciliation Sign-Off","OCFO Business Owner",["OCFO SMEs"],"Per mock"],
+  [2,"pmo","3.6","Vendor cost & EVM review","Audit vendor burn rate, Estimate at Completion and, where the contract requires it, EVM (CPI/SPI).",[["Vendor monthly status and invoices"],["Cost baseline","1.4"],["Master schedule","1.3"]],"Monthly PMR Scorecard & EAC Report","PMO Director",["PMO PM","PMO Control/Scheduler"],"Monthly"],
+  [2,"vendor","3.7","Security plan, POA&Ms & 508","Update the System Security Plan, remediate scan POA&Ms and produce the Section 508 VPAT.",[["QSMO FedRAMP package"],["Configured builds","3.1"],["Agency control baseline and scan results"]],"Updated SSP, Scan Reports & 508 VPAT","Vendor PM",["PMO Compliance","Vendor tech/functional"],"Bi-weekly"],
+  [2,"ocfo","3.8","Segregation of duties & A-123 controls","Define the segregation of duties role matrix and validate OMB Circular A-123 internal controls.",[["Configured roles","3.1"],["A-123 control framework"],["Agency SoD policy"]],"SoD Role Matrix & A-123 Control Matrix","OCFO Business Owner",["PMO Compliance","OCFO SMEs"],"Monthly"],
+  [2,"acq","3.9","QASP inspection & change control","Inspect deliverables against the QASP and run the Change Control Board; only the CO approves contract changes.",[["QASP and submitted deliverables"],["Vendor change requests"],["Cost review","3.6"]],"QASP Inspection Log & CCB Log","COR / CO",["PMO PM","PMO Control/Scheduler"],"Monthly; as needed"],
+
+  [3,"vendor","4.1","SIT, load & COOP/DR tests","Complete System Integration Testing, load and performance testing, and the COOP/DR failover test.",[["Configured builds","3.1"],["Interfaces","3.3"],["COOP / DR plans"]],"SIT, Load Test & COOP/DR After-Action Report","Vendor PM",["PMO Compliance","OCIO","Vendor tech/functional"],"Gate, Month 10"],
+  [3,"ocfo","4.2","User acceptance testing","Author and execute UAT scripts across end-to-end financial, budget and interface workflows.",[["Design documents","2.2"],["SIT results","4.1"],["Masked production data"]],"UAT Defect Log & Acceptance Certificate","OCFO Business Owner",["OCFO SMEs"],"Daily in UAT; gate sign-off"],
+  [3,"vendor","4.3","Mock 3 dress rehearsal","Execute the timed Mock Conversion 3, a full dress rehearsal in the cutover window.",[["Conversion scripts","3.4"],["Mock 1–2 reconciliation","3.5"],["Draft cutover runbook","4.4"]],"Mock 3 Dress Rehearsal & Reconciliation Report","OCFO Business Owner",["OCFO SMEs","Vendor tech/functional"],"Gate, T-45"],
+  [3,"vendor","4.4","Training package & cutover runbook","Deliver role-based SOPs and training manuals, run train-the-trainer and author the cutover runbook.",[["Design documents","2.2"],["Configured system","3.1"],["SoD role matrix","3.8"]],"Training Package & Cutover Runbook","Vendor PM",["Vendor tech/functional"],"Gate, T-45"],
+  [3,"ocfo","4.5","End-user training & super-users","Complete ≥ 90% end-user role training, validate PIV access and activate the bureau super-user network.",[["Training package","4.4"],["SoD role matrix","3.8"],["Production PIV / ICAM roles","2.6"]],"Training Completion & Readiness Log","OCFO Business Owner",["PMO PM","PMO Control/Scheduler","OCFO SMEs"],"Weekly"],
+  [3,"it","4.6","Authority to Operate","Track the security package to a signed ATO decision by the Authorizing Official, targeting T-60.",[["SSP and POA&Ms","3.7"],["SCA results"],["QSMO FedRAMP inheritance"]],"ATO Readiness Tracker & Signed ATO Letter","Authorizing Official",["PMO Compliance","ISSO"],"Bi-weekly; T-60 target, T-30 hard stop"],
+  [3,"pmo","4.7","T-90 / T-60 / T-30 go/no-go gates","Chair the T-90, T-60 and T-30 go/no-go executive gates; the Executive Steering Committee votes.",[["SIT results","4.1"],["UAT results","4.2"],["Mock 3","4.3"],["Training readiness","4.5"],["ATO status","4.6"],["Contract health","3.9"]],"Go/No-Go Scorecards & Decision Log","PMO Director",["PMO PM","PMO Control/Scheduler","PMO Compliance"],"T-90, T-60, T-30"],
+
+  [4,"pmo","5.1","Cutover command center","Run the 24/7 cutover command center and enforce Checkpoint 1, the point of no return and the launch gate.",[["Cutover runbook","4.4"],["T-30 go decision","4.7"]],"Cutover Hourly Tracker & Executive Sign-Offs","PMO Director",["PMO PM","PMO Control/Scheduler","Vendor PM"],"Hourly, cutover"],
+  [4,"ocfo","5.2","Opening balances & true-up","Certify the preliminary opening trial balance at the point of no return, run smoke tests, then sign the true-up after the legacy year-end close.",[["Production load","5.3"],["Mock 3 reconciliation","4.3"],["Legacy year-end close results"]],"Preliminary & Final Opening Balance Sign-Offs","OCFO Business Owner",["OCFO SMEs"],"Cutover; after year-end close"],
+  [4,"vendor","5.3","Production load & interface cutover","Execute the production ETL load, repoint Treasury interfaces, activate batch jobs and fix Sev-1/2 defects.",[["Cutover runbook","4.4"],["Command center go","5.1"],["Signed ATO","4.6"]],"Production Cutover Log & Hypercare SLA Report","Vendor PM",["OCFO SMEs","OCIO","Vendor tech/functional"],"Cutover; daily to Day 45"],
+  [4,"ocfo","5.4","First month-end & GTAS","Execute the first live month-end close and the first live Treasury GTAS submission.",[["Live production system","5.3"],["Opening balances","5.2"],["Treasury reporting calendar"]],"First Live Month-End & GTAS Sign-Off","OCFO Business Owner",["OCFO SMEs","Vendor PM","Vendor tech/functional"],"Month 1 after go-live"],
+  [4,"pmo","5.5","Legacy shutdown & archive","Oversee legacy system shutdown and NARA archival to realize CPIC savings.",[["Hypercare exit","5.6"],["NARA records schedules"],["Legacy read-only period"]],"Decommissioning Checklist & Archive Certificate","PMO Director",["PMO PM","PMO Control/Scheduler","PMO Compliance","OCIO"],"Monthly after go-live"],
+  [4,"pmo","5.6","Hypercare triage & exit","Run the daily hypercare triage bridge (Days 1–45) and certify hypercare exit criteria.",[["Production cutover log","5.3"],["Contract SLAs"],["Help desk tickets"]],"Hypercare Triage Log & Exit Report","PMO Program Manager",["PMO Control/Scheduler","Vendor PM","Vendor tech/functional"],"Daily, Days 1–45"],
+  [4,"acq","5.7","Contract closeout & CPARS","Close out the contract: final deliverable acceptance, release of claims and CPARS evaluation.",[["QASP inspection log","3.9"],["Hypercare exit","5.6"],["Contract file"]],"Contract Closeout File & CPARS Evaluation","COR / CO",["PMO PM"],"Closeout"]
+].map(a => ({ ph: a[0], lane: a[1], id: a[2], title: a[3], task: a[4], ins: a[5].map(x => ({ t: x[0], from: x[1] || null })), out: a[6], A: a[7], R: a[8], cad: a[9] }));
+const BY = Object.fromEntries(T.map(t => [t.id, t]));
+T.forEach(t => t.usedBy = T.filter(u => u.ins.some(i => i.from === t.id)).map(u => u.id));
+const laneOf = id => LANES.find(l => l.id === id);
+const color = id => `var(--${id})`;
+
+const ABBR = [["ATO","Authority to Operate"],["CCB","Change Control Board"],["CFO","Chief Financial Officer"],["CIO","Chief Information Officer"],["CO","Contracting Officer"],["COOP/DR","Continuity of Operations / Disaster Recovery"],["COR","Contracting Officer's Representative"],["CPARS","Contractor Performance Assessment Reporting System"],["CPI/SPI","Cost / Schedule Performance Index"],["CPIC","Capital Planning and Investment Control"],["EA","Enterprise Architecture"],["EAC","Estimate at Completion"],["EBS","Oracle E-Business Suite"],["ESC","Executive Steering Committee"],["ETL","Extract, Transform, Load"],["EVM","Earned Value Management"],["FDD/TDD","Functional / Technical Design Document"],["FedRAMP","Federal Risk and Authorization Management Program"],["FIBF","Federal Integrated Business Framework"],["FITARA","Federal Information Technology Acquisition Reform Act"],["FM","Financial Management"],["FMCF","Financial Management Capability Framework"],["GTAS","Governmentwide Treasury Account Symbol Adjusted Trial Balance System"],["ICAM","Identity, Credential, and Access Management"],["ICD","Interface Control Document"],["IMS","Integrated Master Schedule"],["IPAC","Intra-Governmental Payment and Collection"],["ISSO","Information System Security Officer"],["LCAT","Labor Category"],["NARA","National Archives and Records Administration"],["OCFO","Office of the Chief Financial Officer"],["OCIO","Office of the Chief Information Officer"],["OMB","Office of Management and Budget"],["PAM","Payment Automation Manager"],["PIV/CAC","Personal Identity Verification / Common Access Card"],["PMO","Program Management Office"],["PMP","Project Management Plan"],["PMR","Program Management Review"],["POA&M","Plan of Action and Milestones"],["QA","Quality Assurance"],["QASP","Quality Assurance Surveillance Plan"],["QSMO","Quality Service Management Office"],["RACI","Responsible, Accountable, Consulted, Informed"],["RICEFW","Reports, Interfaces, Conversions, Extensions, Forms, Workflows"],["SCA","Security Control Assessment"],["SF-133","Report on Budget Execution and Budgetary Resources"],["SIT","System Integration Testing"],["SLA","Service Level Agreement"],["SME","Subject Matter Expert"],["SoD","Segregation of Duties"],["SOP","Standard Operating Procedure"],["SOW","Statement of Work"],["SSP","System Security Plan"],["TBM","Technology Business Management"],["TIC","Trusted Internet Connections"],["UAT","User Acceptance Testing"],["USSGL","U.S. Standard General Ledger"],["VPAT","Voluntary Product Accessibility Template"]];
+
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function card(t) {
+  const b = el("button", "card");
+  b.type = "button"; b.dataset.id = t.id; b.dataset.lane = t.lane;
+  b.style.setProperty("--c", color(t.lane));
+  const ac = color(ROLE_LANE[t.A] || "muted");
+  const ins = t.ins.slice(0, 3).map(i => esc(i.t) + (i.from ? ` <span style="color:var(--muted);font-family:var(--mono);font-size:10.5px">${i.from}</span>` : "")).join("<br>") + (t.ins.length > 3 ? `<br><span style="color:var(--muted)">+${t.ins.length - 3} more</span>` : "");
+  b.innerHTML = `<div class="top"><span class="id">${t.id}</span><span class="tt">${esc(t.title)}</span></div>
+    <dl class="io"><dt>IN</dt><dd>${ins}</dd><dt>OUT</dt><dd class="out">${esc(t.out)}</dd></dl>
+    <span class="appr" style="--ac:${ac}"><i class="dot"></i>Approves: ${esc(t.A)}</span>`;
+  b.setAttribute("aria-label", `${t.id} ${t.title}. Output: ${t.out}. Approves: ${t.A}`);
+  b.addEventListener("click", () => select(t.id));
+  return b;
+}
+
+function build() {
+  const legend = document.getElementById("legend");
+  LANES.forEach(l => {
+    const c = el("button", "chip", `<i class="dot"></i>${l.name}`);
+    c.type = "button"; c.style.setProperty("--c", color(l.id)); c.setAttribute("aria-pressed", "true"); c.dataset.lane = l.id;
+    c.addEventListener("click", () => { c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true"); applyFilter(); });
+    legend.appendChild(c);
+  });
+  const g = document.getElementById("grid");
+  g.appendChild(el("div", "cell phasehead corner", "<span>Phase →</span>"));
+  PHASES.forEach(p => g.appendChild(el("div", "cell phasehead", `<span class="pn">${p.n}</span><span class="pt">${p.t}</span><span class="pd">${p.d}</span>`)));
+  g.appendChild(el("div", "cell gaterow corner", "<span>Gates & milestones</span>"));
+  GATES.forEach(gs => { const c = el("div", "cell gaterow"); gs.forEach(([h, d]) => c.appendChild(el("div", "gate", `<i class="dia"></i><span><b>${esc(h)}</b><br>${esc(d)}</span>`))); g.appendChild(c); });
+  LANES.forEach(l => {
+    const h = el("div", "cell lanehead", `<span class="ln"><i class="dot"></i>${l.name}</span><span class="ld">${l.desc}</span>`);
+    h.style.setProperty("--c", color(l.id)); h.dataset.lane = l.id; g.appendChild(h);
+    PHASES.forEach((p, i) => { const c = el("div", "cell"); c.dataset.lane = l.id; T.filter(t => t.lane === l.id && t.ph === i).forEach(t => c.appendChild(card(t))); g.appendChild(c); });
+  });
+  const list = document.getElementById("list");
+  PHASES.forEach((p, i) => {
+    const s = el("section", "ph", `<h2>${p.t}</h2><p class="pd">${p.d} · ${GATES[i].map(x => x[0]).join(" · ")}</p>`);
+    T.filter(t => t.ph === i).forEach(t => s.appendChild(card(t)));
+    list.appendChild(s);
+  });
+  document.getElementById("abbr").innerHTML = ABBR.map(([a, b]) => `<div><b>${esc(a)}</b> ${esc(b)}</div>`).join("");
+}
+
+function applyFilter() {
+  const on = new Set([...document.querySelectorAll("#legend .chip")].filter(c => c.getAttribute("aria-pressed") === "true").map(c => c.dataset.lane));
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("hide", !on.has(c.dataset.lane)));
+}
+
+let current = null;
+function select(id) {
+  const t = BY[id]; if (!t) return;
+  current = id;
+  const ins = new Set(t.ins.map(i => i.from).filter(Boolean)), outs = new Set(t.usedBy);
+  document.querySelectorAll(".grid, .list").forEach(g => g.classList.add("focus"));
+  document.getElementById("grid").classList.add("focus");
+  document.querySelectorAll(".card").forEach(c => {
+    c.classList.toggle("sel", c.dataset.id === id);
+    c.classList.toggle("in", ins.has(c.dataset.id));
+    c.classList.toggle("out", outs.has(c.dataset.id));
+  });
+  const d = document.getElementById("drawer");
+  const lane = laneOf(t.lane);
+  const link = x => `<button type="button" class="link" data-go="${x}">${x} ${esc(BY[x].title)}</button>`;
+  d.innerHTML = `
+    <div class="dh"><div><span class="eyebrow">${t.id} · ${esc(PHASES[t.ph].t)}</span><h2>${esc(t.title)}</h2></div><button type="button" class="close" id="close">Close</button></div>
+    <p class="full">${esc(t.task)}</p>
+    <section><h3>Who</h3><div class="raci">
+      <span class="chip" style="--c:${color(t.lane)}"><i class="dot"></i>Does the work: ${esc(lane.name)}</span>
+      <span class="chip" style="--c:${color(ROLE_LANE[t.A] || "muted")}"><i class="dot"></i>Approves (A): ${esc(t.A)}</span></div>
+      <p class="full">Responsible (R): ${t.R.map(esc).join(", ")}</p></section>
+    <section><h3>Inputs</h3><ul>${t.ins.map(i => `<li>${i.from ? link(i.from) : esc(i.t)}${i.from ? ` <span class="full">(${esc(i.t)})</span>` : ""}</li>`).join("")}</ul></section>
+    <section><h3>Output</h3><ul><li><b>${esc(t.out)}</b></li></ul></section>
+    <section><h3>Output is used by</h3>${t.usedBy.length ? `<ul>${t.usedBy.map(x => `<li>${link(x)}</li>`).join("")}</ul>` : `<p class="full">Final record for this phase; kept in the program file.</p>`}</section>
+    <section><h3>Cadence</h3><p class="full">${esc(t.cad)}</p></section>`;
+  d.hidden = false;
+  d.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => select(b.dataset.go)));
+  document.getElementById("close").addEventListener("click", clear);
+}
+function clear() {
+  current = null;
+  document.querySelectorAll(".focus").forEach(g => g.classList.remove("focus"));
+  document.querySelectorAll(".card").forEach(c => c.classList.remove("sel", "in", "out"));
+  document.getElementById("drawer").hidden = true;
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && current) clear(); });
+build();
+</script>
+</body>
+</html>
