@@ -137,7 +137,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
     <p class="eyebrow">Available now · Oracle EBS to FM QSMO · after contract award</p>
     <h1>End-to-end modernization roadmap</h1>
     <p class="lead">For a move from Oracle E-Business Suite (EBS) R12.2 Federal Financials to a Financial Management Quality Service Management Office (FM QSMO) Marketplace solution. Every task from award to contract closeout, placed by who does the work and the phase it falls in. Each card shows its inputs, its output and who approves it. Select a card to trace where its inputs come from and where its output goes.</p>
-    <p class="lead" style="margin-top:12px; padding:12px 16px; background:#EFF6FF; border-left:4px solid #2563EB; border-radius:8px; font-size:16px;"><strong>Timeline note:</strong> This is an illustrative 12-month view of the year leading up to go-live on 1 October. Our full Oracle EBS to Fusion plan runs about 34 months, from award to the first year-end close in Fusion. See the <a href="track-fusion.html" style="color:#1F4E79; font-weight:600;">Fusion track</a> for the full timeline.</p>
+    <p class="lead" style="margin-top:12px; padding:12px 16px; background:#EFF6FF; border-left:4px solid #2563EB; border-radius:8px; font-size:16px;"><strong>Timeline note:</strong> This workflow follows our 34-month Oracle EBS to Fusion plan: contract award is Month 0, go-live is 1 October (Month 22), EBS is shut down at Month 27 and the program ends with the first year-end close in Fusion (Month 34). The five gates match the Fusion track. See the <a href="track-fusion.html" style="color:#1F4E79; font-weight:600;">Fusion track</a> for the full timeline.</p>
     <div class="legend" id="legend"><span class="lbl">Who does the work (select to filter):</span></div>
     <div class="key"><span><i class="sw sel"></i>Selected task</span><span><i class="sw in"></i>Supplies an input</span><span><i class="sw out"></i>Uses its output</span></div>
   </header>
@@ -188,18 +188,18 @@ const LANES = [
   { id: "vendor", name: "Implementation vendor", desc: "Configuration, interfaces, conversion, testing" }
 ];
 const PHASES = [
-  { n: "PHASE 1", t: "Mobilization & governance", d: "Days 1–30" },
-  { n: "PHASE 2", t: "Fit-gap, policy & data prep", d: "Months 2–4" },
-  { n: "PHASE 3", t: "Build, integration & compliance", d: "Months 4–9" },
-  { n: "PHASE 4", t: "Testing, UAT & cutover readiness", d: "Months 9–12" },
-  { n: "PHASE 5", t: "Cutover, hypercare & closeout", d: "Go-live 1 Oct onward" }
+  { n: "PHASE 1", t: "Mobilization & governance", d: "Month 0–1 (Days 1–30)" },
+  { n: "PHASE 2", t: "Fit-gap, policy & data prep", d: "Months 1–10" },
+  { n: "PHASE 3", t: "Build, integration & compliance", d: "Months 10–18" },
+  { n: "PHASE 4", t: "Testing, UAT & cutover readiness", d: "Months 18–22" },
+  { n: "PHASE 5", t: "Cutover, hypercare & closeout", d: "Month 22 (1 Oct) to Month 34" }
 ];
 const GATES = [
-  [["Gate 1 · Day 30", "Baseline readiness: staff onboarded, sandboxes live, master schedule baselined"]],
-  [["Design tollgate · Month 4", "Signed design documents, chart of accounts and ICDs; zero unapproved custom code"]],
-  [["T-90 · about 3 Jul", "Configuration complete, ICDs signed, no open Sev-1 defects"]],
-  [["T-60 · about 2 Aug", "SIT ≥ 90%, Mock 2 within tolerance, ATO targeted"], ["T-30 · about 1 Sep · hard stop", "Signed ATO, Mock 3 penny-for-penny, Treasury interfaces green"]],
-  [["Go-live · 1 Oct", "Point of no return signed by CFO and CIO"], ["Day 45", "Hypercare exit; opening-balance true-up after legacy year-end close"]]
+  [["Mobilization check · Day 30", "Baseline readiness: staff onboarded, sandboxes live, master schedule baselined"]],
+  [["Gate 1 · Month 7", "Plan and acquisition approved: inventory, fit-gap and chart of accounts approved"], ["Gate 2 · Month 10", "Core design approved: signed design documents, chart of accounts and ICDs; zero unapproved custom code"]],
+  [["Gate 3 · Month 18", "System testing complete: configuration complete, ICDs signed, SIT passed, no open Sev-1 defects"]],
+  [["T-90 · about 3 Jul", "UAT under way on reconciled data"], ["T-60 · about 2 Aug", "UAT ≥ 90% passed, Mock 2 within tolerance, ATO targeted"], ["T-30 · about 1 Sep · hard stop", "Signed ATO, Mock 3 penny-for-penny, Treasury interfaces green"]],
+  [["Gate 4 · Go-live · 1 Oct (Month 22)", "Point of no return signed by CFO and CIO"], ["Day 45", "Hypercare exit; opening-balance true-up after legacy year-end close"], ["Gate 5 · Month 27", "EBS shutdown after the archive is verified"]]
 ];
 const ROLE_LANE = { "PMO Director": "pmo", "PMO Program Manager": "pmo", "OCFO Business Owner": "ocfo", "OCIO": "it", "Authorizing Official": "it", "COR / CO": "acq", "Vendor PM": "vendor" };
 // phase index, lane, id, short title, full task, inputs [text, from-id?], output, approver (A), responsible (R), cadence
